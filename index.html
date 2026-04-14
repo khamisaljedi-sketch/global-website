@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global MedReach | Evidence-Based Surgical Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#374151',
+                        'primary-dark': '#111827',
+                        accent: '#14b8a6', // Teal
+                        'accent-light': '#ccfbf1',
+                        cta: '#f59e0b',
+                        'cta-light': '#fef3c7',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+Arabic:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #374151;
+            --primary-dark: #111827;
+            --accent: #14b8a6;
+            --accent-light: #ccfbf1;
+            --cta: #f59e0b;
+            --cta-light: #fef3c7;
+            --bg-light: #f9fafb;
+            --bg-card: #ffffff;
+            --border-color: #e5e7eb;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            scroll-behavior: smooth; 
+            background-color: var(--bg-light); 
+            color: var(--primary);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        [lang="ar"] { font-family: 'Noto Sans Arabic', sans-serif; }
+
+        .text-primary { color: var(--primary); }
+        .text-primary-dark { color: var(--primary-dark); }
+        .bg-primary { background-color: var(--primary); }
+        .bg-primary-dark { background-color: var(--primary-dark); }
+        .bg-accent { background-color: var(--accent); }
+        .text-accent { color: var(--accent); }
+        .border-accent { border-color: var(--accent); }
+        .bg-cta { background-color: var(--cta); }
+        .text-cta { color: var(--cta); }
+        
+        .page-section { display: none; min-height: 80vh; padding-top: 80px; }
+        .page-section.active { display: block; animation: slideUp 0.6s ease-out; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(17, 24, 39, 0.4), rgba(55, 65, 81, 0.4)), url('Image.PNG.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-link.active-link { color: var(--accent); font-weight: 700; position: relative; }
+        .nav-link.active-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background-color: var(--accent);
+        }
+        
+        .form-input, .form-select { 
+            width: 100%; 
+            border: 1px solid var(--border-color); 
+            padding: 1rem; 
+            border-radius: 0.75rem; 
+            margin-bottom: 0; 
+            transition: all 0.2s ease-in-out;
+            background-color: #ffffff; 
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+        .form-input:focus, .form-select:focus { 
+            border-color: var(--accent); 
+            outline: none; 
+            box-shadow: 0 0 0 4px var(--accent-light); 
+        }
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            text-align: left;
+        }
+        
+        .lang-switch, .search-btn {
+            border: 1px solid var(--border-color); padding: 6px 14px; border-radius: 20px;
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s;
+            display: flex; align-items: center; gap: 8px; background: var(--bg-card); color: var(--primary);
+        }
+        .lang-switch:hover, .search-btn:hover { background: var(--bg-light); border-color: var(--accent); color: var(--accent); }
+        
+        .stat-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+
+        .process-step { position: relative; z-index: 1; }
+        .process-step::after {
+            content: ''; position: absolute; top: 2rem; right: -50%; width: 100%; height: 2px;
+            background: #e5e7eb; z-index: -1; display: none;
+        }
+        @media (min-width: 768px) {
+            .process-step::after { display: block; }
+            .process-step:last-child::after { display: none; }
+            [dir="rtl"] .process-step::after { left: -50%; right: auto; }
+        }
+
+        #search-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(17, 24, 39, 0.9); z-index: 60; display: none;
+            align-items: flex-start; justify-content: center; padding-top: 100px;
+            backdrop-filter: blur(5px);
+        }
+        #search-modal.active { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .search-results-item {
+            padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.2s;
+            text-align: left;
+        }
+        .search-results-item:hover { background: #f9fafb; color: var(--accent); }
+    </style>
+</head>
+<body class="text-gray-600">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-200">
+        <div class="container mx-auto px-6 py-2 flex justify-between items-center">
+            <a href="javascript:void(0)" onclick="navigateTo('home')" class="flex items-center gap-3">
+                <div class="h-16 w-16 flex items-center justify-center bg-teal-50 rounded-full text-accent shadow-sm border border-teal-100 overflow-hidden relative group">
+                    <img src="Image.PNG.png" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="hidden absolute inset-0 bg-teal-50 items-center justify-center text-accent font-bold text-xl">GM</div>
+                </div>
+                <div class="flex flex-col leading-none border-l pl-3 border-gray-300 rtl:border-l-0 rtl:pl-0 rtl:pr-3 rtl:border-r">
+                    <span class="text-xl font-extrabold text-gray-800 tracking-tighter uppercase">Global</span>
+                    <span class="text-[10px] font-bold text-accent tracking-[0.3em] uppercase">MedReach</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex space-x-6 rtl:space-x-reverse items-center text-sm font-semibold text-gray-600">
+                <a href="javascript:void(0)" onclick="navigateTo('home')" class="nav-link hover:text-accent transition" data-i18n="nav-home">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('about')" class="nav-link hover:text-accent transition" data-i18n="nav-about">About</a>
+                <a href="javascript:void(0)" onclick="navigateTo('programs')" class="nav-link hover:text-accent transition" data-i18n="nav-programs">Programs</a>
+                <a href="javascript:void(0)" onclick="navigateTo('research')" class="nav-link hover:text-accent transition" data-i18n="nav-research">Research</a>
+                <a href="javascript:void(0)" onclick="navigateTo('news')" class="nav-link hover:text-accent transition" data-i18n="nav-news">News</a>
+                <a href="javascript:void(0)" onclick="navigateTo('get-involved')" class="nav-link hover:text-accent transition" data-i18n="nav-involved">Get Involved</a>
+                <a href="javascript:void(0)" onclick="navigateTo('contact')" class="nav-link hover:text-accent transition" data-i18n="nav-contact">Contact</a>
+                
+                <div class="h-6 w-px bg-gray-300 mx-2"></div>
+
+                <button onclick="toggleSearch()" class="search-btn" title="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+
+                <button onclick="toggleLanguage()" class="lang-switch" id="lang-btn"><i class="fas fa-globe text-accent"></i><span id="lang-text">العربية</span></button>
+                <a href="javascript:void(0)" onclick="navigateTo('donate')" class="bg-cta text-white px-6 py-2.5 rounded-full hover:bg-amber-600 hover:shadow-lg hover:-translate-y-0.5 transition transform font-bold" data-i18n="nav-donate">Donate</a>
+            </div>
+
+            <div class="lg:hidden flex items-center space-x-4">
+                <button onclick="toggleSearch()" class="text-gray-700 text-lg"><i class="fas fa-search"></i></button>
+                <button onclick="toggleLanguage()" class="lang-switch text-xs" id="lang-btn-mobile">العربية</button>
+                <button onclick="toggleMobileMenu()" class="text-gray-700 text-2xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 p-6 flex flex-col space-y-4 font-bold text-center">
+            <a href="javascript:void(0)" onclick="navigateTo('home')" class="text-gray-800 py-2" data-i18n="nav-home">Home</a>
+            <a href="javascript:void(0)" onclick="navigateTo('about')" class="text-gray-800 py-2" data-i18n="nav-about">About Us</a>
+            <a href="javascript:void(0)" onclick="navigateTo('programs')" class="text-gray-800 py-2" data-i18n="nav-programs">Programs</a>
+            <a href="javascript:void(0)" onclick="navigateTo('news')" class="text-gray-800 py-2" data-i18n="nav-news">News</a>
+            <a href="javascript:void(0)" onclick="navigateTo('get-involved')" class="text-gray-800 py-2" data-i18n="nav-involved">Get Involved</a>
+            <a href="javascript:void(0)" onclick="navigateTo('donate')" class="text-accent py-2" data-i18n="nav-donate">Donate</a>
+            <a href="javascript:void(0)" onclick="navigateTo('contact')" class="text-gray-800 py-2" data-i18n="nav-contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div id="search-modal">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 mx-4 relative">
+            <button onclick="toggleSearch()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 rtl:right-auto rtl:left-4"><i class="fas fa-times text-xl"></i></button>
+            <div class="flex items-center border-b border-gray-200 pb-4 mb-4">
+                <i class="fas fa-search text-gray-400 mr-3 rtl:ml-3 rtl:mr-0 text-xl"></i>
+                <input type="text" id="site-search-input" class="w-full outline-none text-lg text-gray-700 text-left" placeholder="Search for programs, news, or information..." onkeyup="performSearch()">
+            </div>
+            <div id="search-results" class="max-h-64 overflow-y-auto text-sm text-gray-600 text-left">
+                <p class="text-center text-gray-400 py-4">Start typing to search...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. HOME -->
+    <section id="home" class="page-section active !pt-0">
+        <div class="hero-bg h-[85vh] relative flex items-center justify-center text-center text-white px-6">
+            <div class="max-w-5xl z-10 mt-10">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-teal-300 text-xs font-bold uppercase tracking-widest mb-8 backdrop-blur-md" data-i18n="hero-tag">
+                    <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span> UK based organization
+                </div>
+                <h1 class="text-4xl md:text-7xl font-extrabold mb-8 leading-tight text-white tracking-tight drop-shadow-lg" data-i18n="hero-title">
+                    Building Surgical Futures.
+                </h1>
+                <p id="rotate-slogan" class="text-xl md:text-2xl mb-12 text-gray-200 font-light max-w-3xl mx-auto leading-relaxed drop-shadow-md">
+                    Restoring Hope. Rebuilding Lives.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="navigateTo('programs')" class="bg-white/10 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all" data-i18n="btn-programs">
+                        Explore Our Impact
+                    </button>
+                    <button onclick="navigateTo('donate')" class="bg-accent text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-teal-600 shadow-lg shadow-teal-500/30 transition-all border border-transparent flex items-center justify-center gap-3">
+                        <span data-i18n="nav-donate">Support Our Mission</span> <i class="fas fa-arrow-right rtl:rotate-180"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-gray-50 to-transparent"></div>
+        </div>
+
+        <div class="container mx-auto px-6 mt-32 relative z-20 mb-16">
+            <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-gray-200/50 border border-gray-100 p-10 md:p-16 relative overflow-hidden group transition-all duration-500 text-left rtl:text-right">
+                
+                <!-- Subtle Decorative Background -->
+                <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-teal-50/80 to-transparent rounded-bl-full pointer-events-none opacity-70 transition-transform duration-700 group-hover:scale-105"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-blue-50/50 to-transparent rounded-tr-full pointer-events-none opacity-70"></div>
+
+                <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10">
+                    <!-- Our Commitment Section -->
+                    <div>
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 bg-teal-50 rounded-2xl flex items-center justify-center text-accent shadow-sm border border-teal-100 transform -rotate-3 group-hover:rotate-0 transition-transform">
+                                <i class="fas fa-hand-holding-medical text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 uppercase tracking-widest" data-i18n="our-commitment-title">Our Commitment</h3>
+                        </div>
+                        
+                        <div class="relative">
+                            <div class="absolute left-0 top-2 bottom-2 w-1 bg-accent/20 rounded-full hidden md:block rtl:right-0 rtl:left-auto"></div>
+                            <div class="md:pl-6 rtl:md:pr-6 rtl:md:pl-0">
+                                <p class="text-xl text-gray-800 leading-relaxed font-semibold mb-6" data-i18n="our-commitment-p1">
+                                    We believe that every community should have the capacity to heal its own people, with the right support, training, and structural investment.
+                                </p>
+                                <p class="text-lg text-gray-600 leading-relaxed font-light" data-i18n="our-commitment-p2">
+                                    Global MedReach stands beside local surgeons as partners, educators, and advocates, helping them build lasting surgical services that continue long after we leave.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- USP Section -->
+                    <div class="relative pt-8 md:pt-0">
+                        <!-- Custom gradient divider for desktop -->
+                        <div class="hidden md:block absolute top-10 bottom-10 left-0 w-px bg-gradient-to-b from-transparent via-gray-200 to-transparent -ml-6 lg:-ml-10 rtl:-mr-6 lg:rtl:-mr-10 rtl:left-auto rtl:right-0"></div>
+                        <!-- Custom divider for mobile -->
+                        <div class="md:hidden absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+                        
+                        <div class="md:pl-6 lg:pl-10 rtl:md:pr-6 lg:rtl:pr-10 rtl:md:pl-0 lg:rtl:pl-0">
+                            <div class="inline-flex items-center gap-2 bg-white border border-gray-100 shadow-sm text-teal-700 text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider mb-8">
+                                <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                                <span data-i18n="usp-tag">Unique Selling Point</span>
+                            </div>
+                            
+                            <h3 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 font-serif tracking-tight leading-tight" data-i18n="usp-title">
+                                Surgery that Stays.
+                            </h3>
+                            
+                            <p class="text-lg text-gray-600 leading-relaxed font-light bg-gray-50/50 p-6 rounded-2xl border border-gray-100/50" data-i18n="usp-desc">
+                                Global MedReach is an organization that trains surgeons through a sustainable, productivity-driven model that blends hybrid education, structured evaluation, and targeted visiting missions—creating permanent local capacity instead of temporary relief.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 mb-24">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-[2.5rem] shadow-xl border border-gray-100 p-10 md:p-12 relative overflow-hidden text-left rtl:text-right group hover:shadow-2xl transition-all duration-500">
+                    
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-teal-400 via-blue-500 to-teal-400 hidden md:block rtl:right-0 rtl:left-auto"></div>
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-teal-50/60 rounded-bl-full pointer-events-none opacity-50"></div>
+                    <div class="absolute bottom-0 left-12 text-gray-50 text-9xl opacity-40 font-serif select-none pointer-events-none transform translate-y-8 z-0">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+
+                    <div class="relative z-10 grid md:grid-cols-2 gap-10 items-center">
+                        <div class="md:pl-8 rtl:md:pr-8 rtl:md:pl-0">
+                            <span class="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-teal-50 border border-teal-100 text-accent font-bold tracking-widest uppercase text-xs mb-8 shadow-sm" data-i18n="home-overview-tag">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Global MedReach
+                            </span>
+                            
+                            <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mb-8 leading-tight font-serif tracking-tight" data-i18n="home-overview-title">
+                                Restoring Health,<br>Rebuilding Capacity
+                            </h2>
+                            
+                            <p class="text-xl text-gray-600 leading-relaxed mb-10 font-light" data-i18n="home-overview-desc">
+                                We are dedicated to fostering sustainable healthcare in conflict zones. By empowering local surgeons through high-quality education, governance, and system strengthening, we ensure that critical care continues long after our teams depart.
+                            </p>
+                            
+                            <div class="flex flex-wrap items-center justify-between gap-4 mt-8 pt-6 border-t border-gray-50">
+                                <div class="flex items-center gap-4">
+                                    <div class="h-px w-24 bg-gradient-to-r from-accent to-transparent rtl:from-transparent rtl:to-accent"></div>
+                                    <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Sustainable Impact</span>
+                                </div>
+
+                                <button onclick="navigateTo('frontline-details')" class="flex items-center gap-3 group/btn hover:bg-blue-50 px-4 py-2 rounded-full transition-all duration-300 border border-transparent hover:border-blue-100">
+                                    <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shadow-sm group-hover/btn:scale-110 transition-transform">
+                                        <i class="fas fa-stethoscope"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wide group-hover/btn:text-blue-800" data-i18n="link-frontline">Residency Support</span>
+                                    <i class="fas fa-chevron-right text-blue-400 text-xs rtl:rotate-180 group-hover/btn:translate-x-1 rtl:group-hover/btn:-translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="relative h-full min-h-[400px] hidden md:block">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-teal-500/20 to-blue-500/20 rounded-2xl transform rotate-3 translate-x-2 translate-y-2"></div>
+                            <img src="team.jpg.jpg" alt="Surgeons operating" class="relative rounded-2xl shadow-lg w-full h-full object-cover border border-gray-100 transform transition duration-500 hover:-translate-y-1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 mb-24 border-t border-gray-100 pt-16">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10 text-left rtl:text-right">
+                <div>
+                    <span class="text-accent font-bold tracking-widest uppercase text-xs mb-2 block" data-i18n="home-news-tag">Stay Informed</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900" data-i18n="home-news-title">Latest Updates</h2>
+                </div>
+                <button onclick="navigateTo('news')" class="hidden md:flex items-center text-sm font-bold text-gray-500 hover:text-accent transition gap-2 group">
+                    <span data-i18n="home-news-view-all">View All News</span> <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition rtl:rotate-180 rtl:group-hover:-translate-x-1"></i>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <article class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition group overflow-hidden flex flex-col h-full text-left rtl:text-right">
+                    <div class="h-48 bg-gray-100 overflow-hidden relative">
+                        <img src="photo_5805625826970635371_y.jpg" alt="Graduation" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-teal-900/10 group-hover:bg-transparent transition"></div>
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-teal-700 text-[10px] font-bold px-2 py-1 rounded shadow-sm uppercase tracking-wide" data-i18n="news-type-milestone">Training</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="text-xs text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar-alt"></i> Recent
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 leading-tight group-hover:text-accent transition" data-i18n="news-1-title">Support of Plastic Surgery Training & Governance</h3>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4 flex-1" data-i18n="news-1-desc">Empowering local healthcare systems in Gaza through structured training programs and robust clinical governance in plastic surgery.</p>
+                        <a href="javascript:void(0)" onclick="navigateTo('news')" class="text-xs font-bold text-gray-900 uppercase tracking-wider hover:text-accent transition flex items-center gap-2 mt-auto">
+                            <span data-i18n="read-story">Read Full Story</span> <i class="fas fa-chevron-right text-[10px] rtl:rotate-180"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition group overflow-hidden flex flex-col h-full text-left rtl:text-right">
+                    <div class="h-48 bg-gray-100 overflow-hidden relative">
+                        <img src="photo_5805625826970635370_y.jpg" alt="Partnership" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gray-900/10 group-hover:bg-transparent transition"></div>
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-gray-700 text-[10px] font-bold px-2 py-1 rounded shadow-sm uppercase tracking-wide" data-i18n="news-type-announcement">Research</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="text-xs text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar-alt"></i> Recent
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 leading-tight group-hover:text-accent transition" data-i18n="news-2-title">Research Collaboration with Duke University</h3>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4 flex-1" data-i18n="news-2-desc">Partnering with researchers at Duke University to advance evidence-based surgical care and build sustainable academic capacity.</p>
+                        <a href="javascript:void(0)" onclick="navigateTo('news')" class="text-xs font-bold text-gray-900 uppercase tracking-wider hover:text-accent transition flex items-center gap-2 mt-auto">
+                            <span data-i18n="read-story">Read Full Story</span> <i class="fas fa-chevron-right text-[10px] rtl:rotate-180"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="mt-8 text-center md:hidden">
+                <button onclick="navigateTo('news')" class="inline-flex items-center text-sm font-bold text-gray-500 hover:text-accent transition gap-2">
+                    <span data-i18n="home-news-view-all">View All News</span> <i class="fas fa-arrow-right rtl:rotate-180"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold text-white mb-4" data-i18n="home-cta-title">Join Our Mission</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-8" data-i18n="home-cta-desc">Whether you are a medical professional, a researcher, or a supporter, your contribution builds a legacy of healing.</p>
+                <div class="flex justify-center gap-4">
+                    <button onclick="navigateTo('donate')" class="bg-accent text-white px-8 py-3 rounded-full font-bold hover:bg-teal-600 transition" data-i18n="nav-donate">Donate Now</button>
+                    <button onclick="navigateTo('get-involved')" class="bg-transparent border border-gray-600 text-white px-8 py-3 rounded-full font-bold hover:bg-gray-800 transition" data-i18n="nav-involved">Get Involved</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="page-section bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            
+            <div class="mb-24">
+                <div class="max-w-6xl mx-auto">
+                    <div class="bg-white rounded-[2rem] shadow-xl border border-gray-100 p-10 md:p-12 relative overflow-hidden group hover:shadow-2xl transition-all duration-500 text-left rtl:text-right">
+                        
+                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-teal-400 via-blue-500 to-teal-400"></div>
+                        <div class="absolute -top-10 -right-10 w-64 h-64 bg-teal-50/50 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute top-12 right-12 text-gray-50 text-8xl opacity-60 font-serif select-none pointer-events-none rtl:left-12 rtl:right-auto transform translate-x-4 rtl:-translate-x-4 z-0">
+                            <i class="fas fa-quote-right"></i>
+                        </div>
+                        
+                        <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-xs font-bold uppercase tracking-widest mb-8">
+                                    <i class="fas fa-book-open"></i> <span data-i18n="about-tag">Our Story</span>
+                                </div>
+
+                                <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mb-8 leading-tight" data-i18n="about-who-title">
+                                    Beyond Aid: <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-600">Building Resilience</span>
+                                </h2>
+
+                                <div class="relative">
+                                    <div class="absolute left-0 top-2 bottom-2 w-1 bg-gradient-to-b from-teal-400 to-blue-500 rounded-full hidden md:block rtl:right-0 rtl:left-auto"></div>
+                                    <p class="text-lg md:text-xl text-gray-600 leading-relaxed font-light md:pl-8 rtl:md:pr-8 rtl:md:pl-0" data-i18n="about-who-desc">
+                                        Global MedReach isn't just about sending doctors; it's about leaving a legacy. We are a pioneering UK-registered charity bridging the gap between immediate conflict medicine and long-term health system reconstruction. We empower local surgeons to become the leaders, educators, and innovators of their own healthcare systems.
+                                    </p>
+                                </div>
+
+                                <div class="mt-10 flex items-center gap-4 border-t border-gray-100 pt-6 w-fit">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-teal-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xs shadow-md">
+                                        GM
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-xs font-bold text-gray-900 uppercase tracking-wider">Global MedReach</span>
+                                        <span class="text-[10px] text-gray-500">Board of Trustees</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="relative h-full min-h-[450px] hidden md:block group-hover:scale-[1.02] transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-bl from-blue-500/10 to-teal-500/10 rounded-[2rem] transform -rotate-2 scale-95 translate-x-2 translate-y-2"></div>
+                                <img src="photo_5805625826970635376_y.jpg" alt="Presentation on Conflict Resilience" class="relative rounded-[2rem] shadow-2xl w-full h-full object-cover border border-white/50">
+                                
+                                <div class="absolute bottom-8 left-8 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-lg max-w-[200px] border-l-4 border-cta hidden lg:block rtl:left-auto rtl:right-8">
+                                    <div class="text-2xl font-bold text-gray-900 mb-1">10+</div>
+                                    <div class="text-xs text-gray-500 uppercase font-bold tracking-wider">Years of Experience</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-24">
+                <div class="bg-gray-50 p-10 rounded-[2rem] border border-gray-100 hover:border-accent/30 transition shadow-sm hover:shadow-md h-full">
+                    <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-6 text-accent"><i class="fas fa-bullseye text-2xl"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4" data-i18n="about-mission-title">Our Mission</h3>
+                    <p class="text-gray-600 leading-relaxed" data-i18n="about-mission-desc">To build sustainable, high-quality reconstructive surgery systems in conflict-affected and low-resource regions by supporting local surgeons through structured training and system development, while embedding medical research and documentation within real-world health projects.</p>
+                </div>
+                <div class="bg-gray-50 p-10 rounded-[2rem] border border-gray-100 hover:border-blue-200 transition shadow-sm hover:shadow-md h-full">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-blue-600"><i class="fas fa-eye text-2xl"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4" data-i18n="about-vision-title">Our Vision</h3>
+                    <p class="text-gray-600 leading-relaxed" data-i18n="about-vision-desc">A world where every community, regardless of conflict, poverty, or geography, has skilled reconstructive surgeons, strong surgical systems, and a respected place in the global scientific conversation. A world where individuals can heal fully, rebuild their lives, and reclaim their future.</p>
+                </div>
+            </div>
+
+            <div class="mb-24">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-4" data-i18n="about-how-title">Our Methodology</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto" data-i18n="about-how-intro">We move beyond the "fly-in, fly-out" model to create lasting change.</p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-8 relative text-center">
+                    <div class="process-step">
+                        <div class="w-20 h-20 mx-auto bg-amber-50 rounded-full flex items-center justify-center text-cta text-3xl font-bold mb-6 border-4 border-white shadow-lg"><i class="fas fa-hourglass-half"></i></div>
+                        <h4 class="font-bold text-gray-900 mb-2" data-i18n="how-title-1">Sustainable Partnership</h4>
+                        <p class="text-xs text-gray-500 px-4" data-i18n="how-prin-1">Multi-year commitments.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="w-20 h-20 mx-auto bg-teal-50 rounded-full flex items-center justify-center text-accent text-3xl font-bold mb-6 border-4 border-white shadow-lg"><i class="fas fa-hospital-alt"></i></div>
+                        <h4 class="font-bold text-gray-900 mb-2" data-i18n="how-title-2">Embedded Training</h4>
+                        <p class="text-xs text-gray-500 px-4" data-i18n="how-prin-2">Teaching within daily workflows.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="w-20 h-20 mx-auto bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-3xl font-bold mb-6 border-4 border-white shadow-lg"><i class="fas fa-handshake"></i></div>
+                        <h4 class="font-bold text-gray-900 mb-2" data-i18n="how-title-3">System Integration</h4>
+                        <p class="text-xs text-gray-500 px-4" data-i18n="how-prin-3">Aligning with national health goals.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="w-20 h-20 mx-auto bg-purple-50 rounded-full flex items-center justify-center text-purple-600 text-3xl font-bold mb-6 border-4 border-white shadow-lg"><i class="fas fa-chart-pie"></i></div>
+                        <h4 class="font-bold text-gray-900 mb-2" data-i18n="how-title-4">Evidence Generation</h4>
+                        <p class="text-xs text-gray-500 px-4" data-i18n="how-prin-4">Data-driven policy advocacy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-24 relative">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-gray-50 rounded-full blur-2xl opacity-60 pointer-events-none"></div>
+                <div class="text-left rtl:text-right mb-16 relative z-10">
+                    <div class="inline-flex items-center gap-3 mb-4">
+                        <div class="h-px w-10 bg-gray-300"></div>
+                        <span class="text-gray-400 font-bold uppercase tracking-widest text-xs">Governance</span>
+                    </div>
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-8 font-serif tracking-tight" data-i18n="leader-title">Our Leadership</h3>
+                    <div class="flex items-start">
+                        <div class="hidden md:block w-1 h-12 bg-accent/80 rounded-full mr-6 rtl:mr-0 rtl:ml-6 flex-shrink-0 mt-2"></div>
+                        <p class="text-xl text-gray-600 max-w-3xl leading-relaxed font-light" data-i18n="leader-desc">
+                            Led by a Board of Trustees comprising senior surgeons, global health experts, and humanitarian leaders committed to ethical practice.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-left rtl:text-right">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full">
+                        <div class="flex items-center gap-5 mb-4">
+                            <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 text-2xl group-hover:bg-teal-500 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300 shadow-inner shrink-0">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg group-hover:text-teal-600 transition-colors" data-i18n="leader-1-name">Ahmed Mokhallalati</h4>
+                                <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1" data-i18n="leader-1-role">Director and Founder</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed" data-i18n="leader-1-desc">Plastic and Reconstructive surgery consultant- UK. Former head of Plastic Surgery department- Al Shifa Medical complex- Gaza.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full">
+                        <div class="flex items-center gap-5 mb-4">
+                            <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 text-2xl group-hover:bg-teal-500 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300 shadow-inner shrink-0">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg group-hover:text-teal-600 transition-colors" data-i18n="leader-2-name">Dr. Loai Al Qano</h4>
+                                <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1" data-i18n="leader-2-role">Research lead</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed" data-i18n="leader-2-desc">Emergency physician in Al Shifa medical complex. Extensive experience in research and emergency care in Gaza war.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full">
+                        <div class="flex items-center gap-5">
+                            <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 text-2xl group-hover:bg-teal-500 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300 shadow-inner shrink-0">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg group-hover:text-teal-600 transition-colors" data-i18n="leader-3-name">Mr. Belal Al Jeddy</h4>
+                                <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1" data-i18n="leader-3-role">Project manager- Gaza</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PROGRAMS -->
+    <section id="programs" class="page-section bg-gray-50">
+        <div class="bg-white border-b border-gray-200 pb-24 pt-16">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="relative">
+                    <div class="bg-white rounded-[2rem] p-10 md:p-14 border border-gray-100 shadow-xl hover:shadow-2xl transition-all duration-500 relative overflow-hidden group text-left rtl:text-right">
+                        <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-teal-50 to-transparent rounded-bl-full opacity-60 pointer-events-none group-hover:scale-105 transition-transform duration-700"></div>
+                        <div class="absolute bottom-0 left-0 w-40 h-40 bg-amber-50/50 rounded-tr-full opacity-50 pointer-events-none"></div>
+
+                        <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <div class="inline-flex items-center gap-3 mb-6">
+                                    <div class="h-px w-8 bg-accent"></div>
+                                    <span class="text-accent font-bold tracking-widest uppercase text-xs" data-i18n="prog-tag">Core Expertise</span>
+                                </div>
+                                <h2 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-8 leading-tight tracking-tight" data-i18n="work-header">Our Strategic Pillars</h2>
+                                <div class="flex items-start">
+                                    <div class="hidden md:block w-1.5 h-20 bg-accent rounded-full mr-6 rtl:mr-0 rtl:ml-6 flex-shrink-0 mt-1"></div>
+                                    <p class="text-xl text-gray-600 max-w-3xl font-light leading-relaxed" data-i18n="work-desc">
+                                        We don't just perform surgeries; we build the ecosystems that make surgery possible, safe, and sustainable.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="relative h-full min-h-[350px] hidden md:block group-hover:scale-[1.02] transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-teal-500/10 rounded-3xl transform rotate-2 scale-95 translate-x-1 translate-y-1"></div>
+                                <img src="photo_5805625826970635374_x.jpg" alt="Surgical operation in progress" class="relative rounded-3xl shadow-xl w-full h-full object-cover border border-gray-100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-7xl -mt-12 relative z-10 mb-24">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-teal-500 hover:-translate-y-2 transition duration-300 text-left rtl:text-right">
+                    <div class="w-16 h-16 bg-teal-50 rounded-xl flex items-center justify-center text-teal-600 text-3xl mb-6"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4" data-i18n="work-1-title">Advanced Surgical Training</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="work-1-desc">Delivering specialized, long-term fellowships in reconstructive and burn surgery, tailored to complex clinical environments.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-teal-500 mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="work-1-pt1">Competency-Based Curricula</span></li>
+                        <li class="flex items-center"><i class="fas fa-check text-teal-500 mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="work-1-pt2">Peer-to-Peer Mentorship</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-amber-500 hover:-translate-y-2 transition duration-300 text-left rtl:text-right">
+                    <div class="w-16 h-16 bg-amber-50 rounded-xl flex items-center justify-center text-cta text-3xl mb-6"><i class="fas fa-hospital-user"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4" data-i18n="work-2-title">Health System Infrastructure</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="work-2-desc">Strengthening the backbone of care by developing clinical pathways, safety protocols, and efficient resource management.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-amber-500 mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="work-2-pt1">Trauma Registries</span></li>
+                        <li class="flex items-center"><i class="fas fa-check text-amber-500 mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="work-2-pt2">Clinical Governance</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-blue-600 hover:-translate-y-2 transition duration-300 text-left rtl:text-right">
+                    <div class="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-3xl mb-6"><i class="fas fa-flask"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4" data-i18n="work-3-title">Conflict Medicine Research</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="work-3-desc">Leading the global conversation on conflict medicine by generating local data to inform international health policies.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-blue-600 mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="work-3-pt1">Local Authorship</span></li>
+                        <li class="flex items-center"><i class="fas fa-check text-blue-600 mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="work-3-pt2">Evidence-Based Advocacy</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-6xl pb-24">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-gray-200 pb-4">
+                <div class="text-left rtl:text-right">
+                    <h2 class="text-3xl font-bold text-gray-900" data-i18n="proj-header">Active Projects</h2>
+                    <p class="text-gray-500 mt-2" data-i18n="proj-sub">Real-time initiatives delivering measurable impact.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="text-accent font-bold hover:text-teal-700 transition" onclick="navigateTo('contact')">
+                        <span data-i18n="btn-partner">Partner With Us</span> <i class="fas fa-arrow-right rtl:rotate-180 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10">
+                <div class="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 group">
+                    <div class="h-2 bg-gradient-to-r from-teal-400 to-teal-600"></div>
+                    <div class="p-8 text-left rtl:text-right">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider" data-i18n="cap-build-tag">Capacity Building</div>
+                            <div class="flex items-center text-gray-400 text-sm"><i class="far fa-clock mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="proj-1-duration">Multi-Year</span></div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-accent transition-colors" data-i18n="proj-1-name">Conflict Reconstructive Surgery Program</h3>
+                        <div class="mb-6">
+                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2" data-i18n="proj-obj-label">Objectives</h4>
+                            <p class="text-gray-600 leading-relaxed" data-i18n="proj-1-obj">This program is the organization’s first flagship initiative and is implemented in partnership with local health authorities. The program focuses on progressive training of local surgeons, supervised management of complex reconstructive and burn cases, strengthening clinical governance, and embedding documentation and research within daily clinical practice. Implementation follows a phased, multi-year approach aligned with local health system capacity and conditions.</p>
+                        </div>
+                        <button onclick="navigateTo('program-details')" class="flex items-center text-accent font-bold hover:text-teal-700 transition gap-2 mt-4 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 duration-300">
+                            <span data-i18n="read-more-arrow">Read More</span> <i class="fas fa-long-arrow-alt-right rtl:rotate-180"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 group">
+                    <div class="h-2 bg-gradient-to-r from-amber-400 to-amber-600"></div>
+                    <div class="p-8 text-left rtl:text-right">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider" data-i18n="sys-str-tag">System Strengthening</div>
+                            <div class="flex items-center text-gray-400 text-sm"><i class="far fa-clock mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="proj-2-duration">18 Months</span></div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-cta transition-colors" data-i18n="proj-2-name">National Trauma Registry Initiative</h3>
+                        <div class="mb-6">
+                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2" data-i18n="proj-obj-label">Objectives</h4>
+                            <p class="text-gray-600 leading-relaxed" data-i18n="proj-2-obj">To implement a digital data system for tracking trauma cases across major hospitals. This project aims to improve resource allocation, clinical governance, and inform national health policies based on real-world data.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 group lg:col-span-2 xl:col-span-2">
+                    <div class="h-2 bg-gradient-to-r from-blue-400 to-blue-600"></div>
+                    <div class="p-8">
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div class="text-left rtl:text-right">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider" data-i18n="proj-3-tag">Medical Support</div>
+                                    <div class="flex items-center text-gray-400 text-sm"><i class="far fa-clock mr-2 rtl:ml-2 rtl:mr-0"></i> <span data-i18n="proj-3-duration">Ongoing</span></div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors" data-i18n="proj-3-name">Sustaining the Frontline: Medical Residency Support</h3>
+                                <div class="mb-6">
+                                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2" data-i18n="proj-obj-label">Objectives</h4>
+                                    <p class="text-gray-600 leading-relaxed" data-i18n="proj-3-desc">Global MedReach (GMR) established this vital framework to stabilize Gaza’s specialized medical workforce during a period of unprecedented strain. The program focuses on the retention and professional empowerment of 112 Medical Board Residents across essential specialties.</p>
+                                </div>
+                                <button onclick="navigateTo('frontline-details')" class="flex items-center text-blue-600 font-bold hover:text-blue-800 transition gap-2 mt-4 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 duration-300">
+                                    <span data-i18n="read-more-arrow">Read More</span> <i class="fas fa-long-arrow-alt-right rtl:rotate-180"></i>
+                                </button>
+                            </div>
+
+                            <div class="relative h-full min-h-[300px] hidden md:block rounded-2xl overflow-hidden group-hover:shadow-md transition-all">
+                                <img src="photo_5805625826970635367_y.jpg" alt="Medical Residency Team" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent pointer-events-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Details 1 -->
+    <section id="program-details" class="page-section bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <button onclick="navigateTo('programs')" class="mb-8 flex items-center text-accent font-bold hover:text-teal-700 transition gap-2">
+                <i class="fas fa-arrow-left rtl:rotate-180"></i> <span data-i18n="back-programs">Back to Programs</span>
+            </button>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="text-left rtl:text-right">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6" data-i18n="prog-detail-title">Conflict Reconstructive Surgery Capacity Building Program</h1>
+                    
+                    <div class="prose max-w-none text-gray-600 leading-relaxed">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="prog-detail-overview-title">Overview and Mission</h3>
+                        <p class="mb-6" data-i18n="prog-detail-overview-text">Launched by Global MedReach, this strategic initiative addresses the critical gaps in the Gaza Strip’s healthcare system, particularly within the field of Plastic and Reconstructive Surgery. The program aims to strengthen local surgical services through a structured, supervised, and sustainable framework that enhances clinical competence and improves the quality of care for patients with war-related injuries, complex wounds, and burns.</p>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="prog-detail-struct-title">Program Structure</h3>
+                        <p class="mb-4" data-i18n="prog-detail-struct-intro">The program is implemented over a 36-month period across three interlinked phases:</p>
+                        <ul class="list-disc pl-5 rtl:pr-5 mb-6 space-y-2">
+                            <li data-i18n="prog-detail-phase-1">Phase I: Capacity Building and Service Stabilization.</li>
+                            <li data-i18n="prog-detail-phase-2">Phase II: Advanced Practice and Service Development.</li>
+                            <li data-i18n="prog-detail-phase-3">Phase III: Consolidation and Future Pathway Readiness.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="prog-detail-method-title">Our Methodology</h3>
+                        <p class="mb-6" data-i18n="prog-detail-method-text">We prioritize practical skill development through a hybrid training model. This includes supervised clinical practice in local health facilities, longitudinal mentorship, and structured online educational seminars led by international experts. By embedding training within the local health system, we ensure long-term sustainability and foster institutional resilience.</p>
+                    </div>
+                </div>
+
+                <div class="sticky top-24">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-100 group">
+                        <img src="photo_5805625826970635368_y.jpg" alt="Mentorship and Collaboration" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-teal-900/10 mix-blend-overlay"></div>
+                    </div>
+                    
+                    <div class="mt-6 bg-teal-50 rounded-2xl p-6 border border-teal-100">
+                        <div class="flex items-center gap-4 mb-2">
+                            <div class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 shadow-sm">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <span class="text-sm font-bold text-teal-800 uppercase tracking-wider">Mentorship Focus</span>
+                        </div>
+                        <p class="text-teal-900/70 text-sm font-medium">Building lasting professional relationships between international experts and local surgeons.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frontline Details (Project 3) -->
+    <section id="frontline-details" class="page-section bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <button onclick="navigateTo('programs')" class="mb-8 flex items-center text-blue-600 font-bold hover:text-blue-800 transition gap-2">
+                <i class="fas fa-arrow-left rtl:rotate-180"></i> <span data-i18n="back-programs">Back to Programs</span>
+            </button>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="text-left rtl:text-right">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6" data-i18n="frontline-title">Sustaining the Frontline: Medical Residency Support & Specialist Capacity Building</h1>
+                    
+                    <div class="prose max-w-none text-gray-600 leading-relaxed">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="frontline-overview-title">Overview and Mission</h3>
+                        <p class="mb-6" data-i18n="frontline-overview-text">Global MedReach (GMR) established this vital framework to stabilize Gaza’s specialized medical workforce during a period of unprecedented strain. The program focuses on the retention and professional empowerment of 112 Medical Board Residents across essential specialties, including General Surgery, Anesthesia, ICU, and Emergency Medicine. By providing critical support, the project prevents "brain drain" and ensures that major medical complexes—Al-Shifa, Al-Aqsa, and Nasser—remain operational.</p>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="frontline-method-title">Our Methodology</h3>
+                        <p class="mb-6" data-i18n="frontline-method-text">The initiative operates under a Blended Training framework, integrating frontline clinical service with remote mentorship and academic oversight from international GMR faculty. In strategic partnership with the Palestinian Medical Council and local health authorities, we ensure that all clinical work is formally accredited toward Board certification, allowing young specialists to progress professionally despite the ongoing crisis.</p>
+        
+                        <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="frontline-impact-title">Impact and Objectives</h3>
+                        <ul class="list-disc pl-5 rtl:pr-5 mb-6 space-y-4">
+                            <li data-i18n="frontline-impact-1"><strong class="text-gray-800">Workforce Stabilization:</strong> Providing fixed monthly stipends to 112 residents to ensure they remain at their clinical posts.</li>
+                            <li data-i18n="frontline-impact-2"><strong class="text-gray-800">Direct Patient Care:</strong> Facilitating an estimated 40,000 patient consultations and 4,000 specialized clinical procedures during the initial six-month phase.</li>
+                            <li data-i18n="frontline-impact-3"><strong class="text-gray-800">Long-term Resilience:</strong> Protecting the next generation of Palestinian specialists from professional stagnation, securing the future of the healthcare system.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="sticky top-24 space-y-8">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-100 group">
+                        <img src="photo_5805625826970635367_y.jpg" alt="Medical Residency Team" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-blue-900/10 mix-blend-overlay"></div>
+                    </div>
+
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl border border-gray-100 group transform md:translate-x-4 rtl:md:-translate-x-4">
+                        <img src="photo_5805625826970635369_y.jpg" alt="Large group of residents" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-900/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white text-sm font-bold text-center">Empowering the Next Generation</div>
+                    </div>
+                    
+                    <div class="mt-6 bg-blue-50 rounded-2xl p-6 border border-blue-100">
+                        <div class="flex items-center gap-4 mb-2">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 shadow-sm">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <span class="text-sm font-bold text-blue-800 uppercase tracking-wider">Direct Impact</span>
+                        </div>
+                        <p class="text-blue-900/70 text-sm font-medium">Supporting 112 specialists across critical departments to ensure continuous care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. RESEARCH -->
+    <section id="research" class="page-section bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-left rtl:text-right mb-16">
+                <span class="text-blue-600 font-bold tracking-widest uppercase text-xs mb-2 block" data-i18n="res-tag">Scientific Contribution</span>
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-6" data-i18n="research-title">Medical Research and Scientific Contribution</h2>
+                <p class="text-lg text-gray-500 max-w-3xl" data-i18n="research-strategic">Medical research is a core priority for Global MedReach. Research activities are integrated within ongoing projects and focus on clinical documentation, data generation, and ethical knowledge sharing. The organization supports clinicians in developing basic research skills and encourages responsible contribution to the medical literature, particularly from underrepresented and conflict-affected settings.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-xl mb-8 border border-gray-100 relative group h-64 md:h-80 w-full">
+                        <img src="photo_5805625826970635377_y.jpg" alt="Research Team Presentation" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-blue-900/10 mix-blend-multiply"></div>
+                    </div>
+
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:border-blue-200 transition duration-300 text-left rtl:text-right relative z-10 -mt-16 mx-4 shadow-xl backdrop-blur-sm bg-white/95">
+                        <div class="flex items-start gap-5">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white rounded-xl flex items-center justify-center text-blue-600 shadow-sm text-xl"><i class="fas fa-network-wired"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-3" data-i18n="res-int-title">Integration Within Projects</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed" data-i18n="res-int-desc">We don't just treat; we document. Every surgical mission includes a built-in research component to analyze injury patterns, treatment efficacy, and long-term patient outcomes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-600 p-8 rounded-2xl shadow-lg text-white mt-6 ml-auto w-11/12 border border-blue-500 relative z-20 text-left rtl:text-right">
+                        <div class="flex items-start gap-5">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-500/50 rounded-xl flex items-center justify-center text-white shadow-inner text-xl"><i class="fas fa-balance-scale"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-3" data-i18n="res-eth-title">Ethical Principles & Collaboration</h4>
+                                <p class="text-blue-100 text-sm leading-relaxed" data-i18n="res-eth-desc">We prioritize equitable partnerships. Local surgeons are principal investigators and lead authors on all publications. We adhere to strict ethical standards to ensure dignity and consent in all data usage.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:pl-10 text-left rtl:text-right">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6" data-i18n="res-impact-title">Our Scientific Impact</h3>
+                    <ul class="space-y-6 mb-8">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-accent mt-1 mr-3 rtl:ml-3 rtl:mr-0 text-lg"></i><div><strong class="block text-gray-900 text-sm" data-i18n="res-impact-1-title">Evidence-Based Protocols</strong><span class="text-gray-500 text-sm" data-i18n="res-impact-1-desc">Developing context-specific guidelines for blast injury reconstruction.</span></div></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-accent mt-1 mr-3 rtl:ml-3 rtl:mr-0 text-lg"></i><div><strong class="block text-gray-900 text-sm" data-i18n="res-impact-2-title">Global Advocacy</strong><span class="text-gray-500 text-sm" data-i18n="res-impact-2-desc">Publishing in top-tier journals to highlight health needs.</span></div></li>
+                    </ul>
+                    <button onclick="navigateTo('get-involved')" class="w-full py-4 rounded-xl border-2 border-gray-900 text-gray-900 font-bold hover:bg-gray-900 hover:text-white transition duration-300 flex justify-center items-center gap-2">
+                        <span data-i18n="res-collab">Partner in Research</span> <i class="fas fa-arrow-right rtl:rotate-180"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PARTNERS -->
+    <section id="partners" class="page-section bg-gray-50">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="text-left rtl:text-right order-2 md:order-1">
+                    <span class="text-gray-500 font-bold tracking-widest uppercase text-xs mb-2 block" data-i18n="part-tag">Our Network</span>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-6" data-i18n="part-title">Partners & Collaborations</h2>
+                    <p class="text-lg text-gray-500 max-w-3xl" data-i18n="part-desc">We work within formal frameworks to ensure sustainable impact and institutional alignment.</p>
+                </div>
+                <div class="relative h-64 rounded-3xl overflow-hidden shadow-lg border border-gray-200 order-1 md:order-2 group">
+                    <img src="photo_5805625826970635363_y.jpg" alt="International collaboration" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-l from-white/20 to-transparent"></div>
+                </div>
+            </div>
+
+            <div class="mb-20">
+                <h3 class="text-xl font-bold text-gray-900 mb-8 border-l-4 border-accent pl-4 rtl:border-l-0 rtl:border-r-4 rtl:pl-0 rtl:pr-4" data-i18n="part-inst">Institutional Partners</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-8 rounded-xl border border-gray-100 flex flex-col items-center justify-center hover:shadow-lg transition group">
+                        <i class="fas fa-university text-4xl text-gray-400 group-hover:text-accent group-hover:scale-110 transform transition duration-300 mb-4"></i>
+                        <span class="font-bold text-sm text-gray-600 text-center" data-i18n="partner-1">Royal College of Surgeons</span>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl border border-gray-100 flex flex-col items-center justify-center hover:shadow-lg transition group">
+                        <i class="fas fa-hospital-alt text-4xl text-gray-400 group-hover:text-accent group-hover:scale-110 transform transition duration-300 mb-4"></i>
+                        <span class="font-bold text-sm text-gray-600 text-center" data-i18n="partner-2">Local Health Authorities</span>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl border border-gray-100 flex flex-col items-center justify-center hover:shadow-lg transition group">
+                        <i class="fas fa-globe-europe text-4xl text-gray-400 group-hover:text-accent group-hover:scale-110 transform transition duration-300 mb-4"></i>
+                        <span class="font-bold text-sm text-gray-600 text-center" data-i18n="partner-3">Global Health NGOs</span>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl border border-gray-100 flex flex-col items-center justify-center hover:shadow-lg transition group">
+                        <i class="fas fa-graduation-cap text-4xl text-gray-400 group-hover:text-accent group-hover:scale-110 transform transition duration-300 mb-4"></i>
+                        <span class="font-bold text-sm text-gray-600 text-center" data-i18n="partner-4">Academic Institutions</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="grid md:grid-cols-2">
+                    <div class="p-10 bg-gray-900 text-white flex flex-col justify-center text-left rtl:text-right">
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="part-frame-title">Frameworks for Cooperation</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="part-frame-desc">
+                            Partnerships are formalized through structured agreements to define roles, ensure accountability, and align with national health strategies.
+                        </p>
+                        <div class="flex items-center gap-2 text-accent text-sm font-bold uppercase tracking-wider">
+                            <i class="fas fa-file-contract"></i> <span data-i18n="formal-agree">Formal Agreements</span>
+                        </div>
+                    </div>
+                    <div class="p-10 text-left rtl:text-right">
+                        <ul class="space-y-6">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 mt-1"><i class="fas fa-signature"></i></div>
+                                <div class="ml-4 rtl:mr-4 rtl:ml-0">
+                                    <h4 class="text-gray-900 font-bold text-sm" data-i18n="mou-title">Memoranda of Understanding (MoU)</h4>
+                                    <p class="text-gray-500 text-xs mt-1" data-i18n="mou-desc">Strategic alignment with local health authorities.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mt-1"><i class="fas fa-project-diagram"></i></div>
+                                <div class="ml-4 rtl:mr-4 rtl:ml-0">
+                                    <h4 class="text-gray-900 font-bold text-sm" data-i18n="proj-agree-title">Project Agreements</h4>
+                                    <p class="text-gray-500 text-xs mt-1" data-i18n="proj-agree-desc">Time-bound operational contracts for deliverables.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. NEWS -->
+    <section id="news" class="page-section bg-gray-50">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center mb-16">
+                <span class="text-accent font-bold tracking-widest uppercase text-xs mb-2 block" data-i18n="news-tag">Impact in Action</span>
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-6" data-i18n="news-title">Latest From The Field</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <article class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition group overflow-hidden flex flex-col h-full text-left rtl:text-right">
+                    <div class="h-48 bg-gray-100 overflow-hidden relative">
+                        <img src="photo_5805625826970635371_y.jpg" alt="Graduation" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-teal-900/10 group-hover:bg-transparent transition"></div>
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-teal-700 text-[10px] font-bold px-2 py-1 rounded shadow-sm uppercase tracking-wide" data-i18n="news-type-milestone">Training</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="text-xs text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar-alt"></i> Recent
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 leading-tight group-hover:text-accent transition" data-i18n="news-1-title">Support of Plastic Surgery Training & Governance</h3>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4 flex-1" data-i18n="news-1-desc">Empowering local healthcare systems in Gaza through structured training programs and robust clinical governance in plastic surgery.</p>
+                        <a href="javascript:void(0)" onclick="navigateTo('news')" class="text-xs font-bold text-gray-900 uppercase tracking-wider hover:text-accent transition flex items-center gap-2 mt-auto">
+                            <span data-i18n="read-story">Read Full Story</span> <i class="fas fa-chevron-right text-[10px] rtl:rotate-180"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition group overflow-hidden flex flex-col h-full text-left rtl:text-right">
+                    <div class="h-48 bg-gray-100 overflow-hidden relative">
+                        <img src="photo_5805625826970635370_y.jpg" alt="Partnership" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gray-900/10 group-hover:bg-transparent transition"></div>
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-gray-700 text-[10px] font-bold px-2 py-1 rounded shadow-sm uppercase tracking-wide" data-i18n="news-type-announcement">Research</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="text-xs text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar-alt"></i> Recent
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-3 leading-tight group-hover:text-accent transition" data-i18n="news-2-title">Research Collaboration with Duke University</h3>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4 flex-1" data-i18n="news-2-desc">Partnering with researchers at Duke University to advance evidence-based surgical care and build sustainable academic capacity.</p>
+                        <a href="javascript:void(0)" onclick="navigateTo('news')" class="text-xs font-bold text-gray-900 uppercase tracking-wider hover:text-accent transition flex items-center gap-2 mt-auto">
+                            <span data-i18n="read-story">Read Full Story</span> <i class="fas fa-chevron-right text-[10px] rtl:rotate-180"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. GET INVOLVED -->
+    <section id="get-involved" class="page-section bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="text-left rtl:text-right">
+                    <span class="text-accent font-bold tracking-widest uppercase text-xs mb-2 block" data-i18n="gi-tag">Join Our Network</span>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-6" data-i18n="gi-title">Get Involved</h2>
+                    <p class="text-lg text-gray-500 leading-relaxed" data-i18n="gi-desc">Whether you are a surgeon, researcher, or advocate, your skills can help build a resilient healthcare future. Choose your path below.</p>
+                </div>
+                <div class="relative h-64 md:h-80 rounded-3xl overflow-hidden shadow-xl border border-gray-100 group">
+                    <img src="photo_5805625826970635362_y.jpg" alt="Surgeons performing operation" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                    <div class="absolute inset-0 bg-teal-900/10 mix-blend-multiply"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-xl hover:border-teal-100 transition duration-300 group text-left rtl:text-right">
+                    <div class="w-14 h-14 bg-teal-50 rounded-xl flex items-center justify-center text-teal-600 text-2xl mb-6 group-hover:bg-teal-600 group-hover:text-white transition"><i class="fas fa-user-md"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="gi-med-title">Medical Volunteers</h3>
+                    <p class="text-gray-500 text-sm mb-4 leading-relaxed" data-i18n="gi-med-desc">We need experienced Reconstructive Surgeons, Anesthetists, and OR Nurses for short-term training missions and long-term mentorship.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-xl hover:border-blue-100 transition duration-300 group text-left rtl:text-right">
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition"><i class="fas fa-microscope"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="gi-res-title">Research Collaboration</h3>
+                    <p class="text-gray-500 text-sm mb-4 leading-relaxed" data-i18n="gi-res-desc">Partner with us on data analysis, manuscript writing, and ethical review boards to amplify local scientific voices.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-xl hover:border-purple-100 transition duration-300 group text-left rtl:text-right">
+                    <div class="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="gi-exp-title">Expert Engagement</h3>
+                    <p class="text-gray-500 text-sm mb-4 leading-relaxed" data-i18n="gi-exp-desc">Senior faculty needed for curriculum development, virtual lectures, and evaluating surgical competencies.</p>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-3xl border border-gray-200 p-8 md:p-12">
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="md:col-span-1 text-left rtl:text-right">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4" data-i18n="gi-form-title">Application Portal</h3>
+                        <p class="text-gray-500 text-sm mb-6" data-i18n="gi-form-desc">Please complete the expression of interest form. Our team reviews applications on a rolling basis.</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <form onsubmit="event.preventDefault(); sendEmail('interest', this);" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="form-label" data-i18n="gi-role-label">Area of Interest</label>
+                                    <select class="form-select">
+                                        <option>Medical Volunteer</option>
+                                        <option>Research Partner</option>
+                                        <option>Visiting Faculty</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" data-i18n="form-name">Full Name</label>
+                                    <input type="text" class="form-input" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label" data-i18n="form-email">Professional Email</label>
+                                <input type="email" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="form-label" data-i18n="gi-msg-label">Brief Professional Bio</label>
+                                <textarea class="form-input h-32" data-i18n-placeholder="gi-msg-ph" placeholder="Experience..." required></textarea>
+                            </div>
+                            <div class="flex justify-end">
+                                <button class="bg-gray-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-black transition shadow-lg flex items-center gap-2" data-i18n="gi-submit">Submit Application <i class="fas fa-paper-plane text-xs"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. DONATE -->
+    <section id="donate" class="page-section bg-gray-900 text-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20 pt-12">
+                <div class="relative z-10 text-left rtl:text-right">
+                    <div class="border-l-4 border-accent pl-8 rtl:pl-0 rtl:pr-8 py-2">
+                        <span class="inline-block text-accent font-bold tracking-[0.2em] uppercase text-xs mb-6" data-i18n="donate-tag">
+                            Save Lives Now
+                        </span>
+                        <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-8 leading-tight tracking-tight" data-i18n="donate-title">
+                            Transform Lives <br>Through Surgery
+                        </h2>
+                        <p class="text-xl text-gray-300 max-w-3xl leading-relaxed font-light" data-i18n="donate-why">
+                            In conflict zones, a lack of surgical care is a death sentence. Your support trains the hands that heal, equipping local surgeons with the skills to save lives today and build a safer tomorrow.
+                        </p>
+                    </div>
+                </div>
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-700 transform rotate-2 hover:rotate-0 transition duration-500 h-80 md:h-96">
+                    <img src="photo_5805625826970635373_y.jpg" alt="Surgical team calling for support" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <div class="flex items-center gap-3 text-white/90">
+                            <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                            <span class="text-sm font-bold uppercase tracking-wider">Live Impact</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 mb-16">
+                <div class="lg:col-span-5 bg-gray-800 p-8 rounded-3xl border border-gray-700 h-full text-left rtl:text-right">
+                    <h3 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                        <i class="fas fa-chart-pie text-accent"></i> <span data-i18n="donate-alloc-title">Your Investment</span>
+                    </h3>
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-300 mb-2"><span data-i18n="alloc-1">Program Delivery & Training</span><span class="text-accent">80%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-accent h-3 rounded-full shadow-[0_0_10px_rgba(20,184,166,0.5)]" style="width: 80%"></div></div>
+                            <p class="text-xs text-gray-500 mt-2" data-i18n="alloc-1-desc">Direct costs: equipment, trainers, fellowships.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-300 mb-2"><span data-i18n="alloc-2">Research & Data</span><span class="text-blue-400">15%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-blue-500 h-3 rounded-full" style="width: 15%"></div></div>
+                            <p class="text-xs text-gray-500 mt-2" data-i18n="alloc-2-desc">Generating life-saving evidence.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-300 mb-2"><span data-i18n="alloc-3">Operations</span><span class="text-gray-400">5%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gray-500 h-3 rounded-full" style="width: 5%"></div></div>
+                            <p class="text-xs text-gray-500 mt-2" data-i18n="alloc-3-desc">Keeping the lights on.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 text-left rtl:text-right">
+                    <h3 class="text-2xl font-bold text-white mb-8" data-i18n="donate-projects-title">Fund a Solution</h3>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div onclick="window.open('https://daarpal.ensany.com/campaign/8090?lang=ar', '_blank')" class="bg-gray-800 p-6 rounded-2xl border border-gray-700 hover:border-accent transition group cursor-pointer">
+                            <div class="flex justify-between items-start mb-4"><div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition"><i class="fas fa-user-md"></i></div><span class="text-xs font-bold bg-gray-700 text-gray-300 px-2 py-1 rounded" data-i18n="don-proj-1-price">$2,000 / Month</span></div>
+                            <h4 class="font-bold text-white text-lg mb-2" data-i18n="don-proj-1">Sponsor a Surgeon</h4>
+                            <p class="text-sm text-gray-400" data-i18n="don-proj-1-desc">Full 6-month advanced training fellowship.</p>
+                        </div>
+                        <div onclick="window.open('https://daarpal.ensany.com/campaign/8090?lang=ar', '_blank')" class="bg-gray-800 p-6 rounded-2xl border border-gray-700 hover:border-cta transition group cursor-pointer">
+                            <div class="flex justify-between items-start mb-4"><div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center text-cta group-hover:bg-cta group-hover:text-white transition"><i class="fas fa-laptop-medical"></i></div><span class="text-xs font-bold bg-gray-700 text-gray-300 px-2 py-1 rounded" data-i18n="don-proj-2-price">$20,000</span></div>
+                            <h4 class="font-bold text-white text-lg mb-2" data-i18n="don-proj-2">Equip a Lab</h4>
+                            <p class="text-sm text-gray-400" data-i18n="don-proj-2-desc">High-fidelity simulators for safe practice.</p>
+                        </div>
+                        <div onclick="window.open('https://daarpal.ensany.com/campaign/8090?lang=ar', '_blank')" class="bg-gray-800 p-6 rounded-2xl border border-gray-700 hover:border-blue-500 transition group cursor-pointer sm:col-span-2">
+                            <div class="flex justify-between items-start mb-4"><div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition"><i class="fas fa-microscope"></i></div><span class="text-xs font-bold bg-gray-700 text-gray-300 px-2 py-1 rounded" data-i18n="don-proj-3-price">$500 / Researcher</span></div>
+                            <h4 class="font-bold text-white text-lg mb-2" data-i18n="don-proj-3">Research Fund</h4>
+                            <p class="text-sm text-gray-400" data-i18n="don-proj-3-desc">Supporting critical data collection and open-access publishing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-teal-900 to-gray-900 p-8 rounded-3xl border border-teal-800 text-left rtl:text-right relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-bl-full pointer-events-none"></div>
+
+                <h3 class="text-xl font-bold text-white mb-6 relative z-10" data-i18n="donate-methods-title">Make Your Donation</h3>
+                <div class="flex flex-wrap justify-start gap-6 relative z-10">
+                    <button onclick="window.open('https://daarpal.ensany.com/campaign/8090?lang=ar', '_blank')" class="bg-white text-gray-900 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 shadow-lg transition flex items-center gap-3 transform hover:-translate-y-1">
+                        <i class="fas fa-university text-accent"></i> <span data-i18n="method-bank">Bank Transfer</span>
+                    </button>
+                    <button onclick="window.open('https://daarpal.ensany.com/campaign/8090?lang=ar', '_blank')" class="bg-cta text-white px-8 py-4 rounded-xl font-bold hover:bg-amber-600 shadow-lg transition flex items-center gap-3 transform hover:-translate-y-1">
+                        <i class="fas fa-credit-card"></i> <span data-i18n="method-online">Online Payment</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACT -->
+    <section id="contact" class="page-section bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="flex flex-col justify-center text-left rtl:text-right">
+                    <div class="inline-block bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full mb-6 w-fit uppercase tracking-widest" data-i18n="contact-channel">Official Channels</div>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-6" data-i18n="contact-title">Contact Us</h2>
+                    <p class="text-lg text-gray-500 mb-10" data-i18n="contact-subtitle">For official partnerships, media inquiries, or general questions, please reach out through our verified channels.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 text-xl"><i class="fas fa-envelope"></i></div>
+                            <div class="ml-6 rtl:mr-6 rtl:ml-0">
+                                <h4 class="text-gray-900 font-bold mb-1" data-i18n="contact-email-label">Official Email</h4>
+                                <span class="text-accent font-medium text-lg">info@globalmedreach.org</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 text-xl"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="ml-6 rtl:mr-6 rtl:ml-0">
+                                <h4 class="text-gray-900 font-bold mb-1" data-i18n="contact-hq-label">Headquarters</h4>
+                                <span class="text-gray-600" data-i18n="contact-hq-text">United Kingdom (Reg: 16570790)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-3xl shadow-xl border border-gray-100">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-8 text-left rtl:text-right" data-i18n="contact-form-title">General Inquiry</h3>
+                    <form onsubmit="event.preventDefault(); sendEmail('contact', this);" class="space-y-6">
+                        <div>
+                            <label class="form-label" data-i18n="form-cat-label">Subject</label>
+                            <select class="form-select">
+                                <option>General Inquiry</option>
+                                <option>Partnership Proposal</option>
+                                <option>Media/Press</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="form-label" data-i18n="form-name">Full Name</label>
+                                <input type="text" class="form-input" data-i18n-placeholder="ph-name" placeholder="e.g. John Doe" required>
+                            </div>
+                            <div>
+                                <label class="form-label" data-i18n="form-email">Email Address</label>
+                                <input type="email" class="form-input" data-i18n-placeholder="ph-email" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label" data-i18n="form-msg">Message</label>
+                            <textarea class="form-input h-40" data-i18n-placeholder="ph-msg" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button class="w-full bg-gray-900 text-white py-4 rounded-xl font-bold hover:bg-black transition shadow-md flex justify-center items-center gap-2" data-i18n="form-submit">
+                                Send Message <i class="fas fa-paper-plane text-xs"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. COMPLAINTS -->
+    <section id="complaints" class="page-section bg-gray-50">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 text-left rtl:text-right" data-i18n="comp-title">Complaints & Inquiries</h2>
+                <div class="bg-blue-50 p-4 rounded-xl mb-8 flex items-start border border-blue-100 text-left rtl:text-right"><i class="fas fa-shield-alt text-blue-600 mt-1 mr-3 rtl:ml-3 rtl:mr-0"></i><p class="text-sm text-blue-800" data-i18n="comp-confidential">This page provides a formal and confidential channel for submitting complaints, raising concerns, or making general inquiries related to the organization’s work or conduct. It includes a clear explanation of purpose, a secure submission form, and a commitment to review and respond in a timely and appropriate manner.</p></div>
+                <form onsubmit="event.preventDefault(); sendEmail('complaint', this);" class="space-y-6">
+                    <div><label class="form-label" data-i18n="form-name-opt">Name (Optional)</label><input type="text" class="form-input"></div>
+                    <div><label class="form-label" data-i18n="form-email-contact">Email (For Follow-up)</label><input type="email" class="form-input" required></div>
+                    <div><label class="form-label" data-i18n="comp-desc-label">Details</label><textarea class="form-input h-32" required></textarea></div>
+                    <div class="flex justify-end">
+                        <button class="bg-white text-red-600 border border-red-200 px-8 py-3 rounded-xl font-bold hover:bg-red-50 transition" data-i18n="comp-submit">Submit Complaint</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. TRANSPARENCY -->
+    <section id="transparency" class="page-section bg-white">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-16"><h2 class="text-4xl font-bold text-gray-900 mb-6" data-i18n="gov-title">Transparency & Governance</h2><p class="text-lg text-gray-600 max-w-3xl mx-auto" data-i18n="gov-desc">Global MedReach is committed to responsible fundraising and transparent project implementation.</p></div>
+            <div class="grid md:grid-cols-2 gap-12 mb-16 text-left rtl:text-right">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4" data-i18n="gov-prin-title">Governance Principles</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-accent mt-1 mr-3 rtl:ml-3 rtl:mr-0"></i><span class="text-gray-600 text-sm" data-i18n="gov-prin-1">Independent Board of Trustees.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-accent mt-1 mr-3 rtl:ml-3 rtl:mr-0"></i><span class="text-gray-600 text-sm" data-i18n="gov-prin-2">Strict conflict of interest policies.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-accent mt-1 mr-3 rtl:ml-3 rtl:mr-0"></i><span class="text-gray-600 text-sm" data-i18n="gov-prin-3">Regular third-party financial audits.</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4" data-i18n="gov-acc-title">Accountability Commitments</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4" data-i18n="gov-acc-desc">Funds raised are directed toward program delivery, training and supervision activities, coordination, monitoring, and documentation. Financial and program reporting are developed in line with donor and project requirements.</p>
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200"><h4 class="font-bold text-gray-800 text-sm mb-2" data-i18n="gov-pub-title">Public Policies</h4><div class="flex flex-wrap gap-2"><span class="text-xs bg-white border border-gray-300 px-3 py-1 rounded-full text-gray-600" data-i18n="pol-safe">Safeguarding</span><span class="text-xs bg-white border border-gray-300 px-3 py-1 rounded-full text-gray-600" data-i18n="pol-bribe">Anti-Bribery</span><span class="text-xs bg-white border border-gray-300 px-3 py-1 rounded-full text-gray-600">GDPR</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-20 mt-20 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 border-b border-gray-800 pb-12 mb-12 text-sm text-left rtl:text-right">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 text-white mb-6">
+                        <div class="h-16 w-16 bg-gray-800 rounded-full flex items-center justify-center text-accent border border-gray-700 overflow-hidden relative">
+                            <img src="Image.PNG.png" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="hidden absolute inset-0 bg-gray-800 items-center justify-center text-accent font-bold text-xl">GM</div>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span class="font-extrabold uppercase tracking-tight">Global</span>
+                            <span class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.3em]">MedReach</span>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed mb-6 text-gray-500" data-i18n="footer-about">UK based organization dedicated to medical education and surgical capacity building in conflict zones.</p>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/GlobalMedReach" target="_blank" class="text-gray-500 hover:text-white hover:scale-110 transform transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-white hover:scale-110 transform transition duration-300"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-white hover:scale-110 transform transition duration-300"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:info@globalmedreach.org" class="text-gray-500 hover:text-white hover:scale-110 transform transition duration-300"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h5 class="text-white font-bold mb-6 uppercase tracking-wider text-xs" data-i18n="footer-links">Organization</h5>
+                    <ul class="space-y-3">
+                        <li><a href="javascript:void(0)" onclick="navigateTo('about')" class="hover:text-accent transition" data-i18n="nav-about">About Us</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('programs')" class="hover:text-accent transition" data-i18n="nav-programs">Programs</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('news')" class="hover:text-accent transition" data-i18n="nav-news">News & Updates</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('partners')" class="hover:text-accent transition" data-i18n="part-title">Partners</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h5 class="text-white font-bold mb-6 uppercase tracking-wider text-xs" data-i18n="footer-policies">Governance</h5>
+                    <ul class="space-y-3">
+                        <li><a href="javascript:void(0)" onclick="navigateTo('transparency')" class="hover:text-white transition" data-i18n="gov-title">Transparency</a></li>
+                        <li><a href="#" class="hover:text-white transition" data-i18n="privacy">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition" data-i18n="terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 3 -->
+                <div>
+                    <h5 class="text-white font-bold mb-6 uppercase tracking-wider text-xs" data-i18n="footer-support">Action</h5>
+                    <ul class="space-y-3">
+                        <li><a href="javascript:void(0)" onclick="navigateTo('get-involved')" class="hover:text-white transition" data-i18n="gi-title">Get Involved</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('donate')" class="text-accent hover:text-white transition font-bold" data-i18n="nav-donate">Donate Now</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('contact')" class="hover:text-white transition" data-i18n="contact-title">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('complaints')" class="text-orange-400 hover:text-orange-300 transition text-xs flex items-center gap-2 mt-4"><i class="fas fa-exclamation-circle"></i> <span data-i18n="footer-complaint">However</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 text-left rtl:text-right">
+                <p>&copy; 2024 Global MedReach. <span data-i18n="rights">All rights reserved.</span></p>
+                <p data-i18n="reg-no">Reg No: 16570790 (United Kingdom)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function checkCookies() {
+            // Cookie functionality placeholder
+        }
+        
+        function toggleSearch() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) {
+                document.getElementById('site-search-input').focus();
+            }
+        }
+
+        function performSearch() {
+            const input = document.getElementById('site-search-input').value.toLowerCase();
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = ''; 
+
+            if (input.length < 2) {
+                resultsContainer.innerHTML = '<p class="text-center text-gray-400 py-4">...</p>';
+                return;
+            }
+
+            const sections = document.querySelectorAll('section');
+            let found = false;
+
+            sections.forEach(section => {
+                const text = section.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    const div = document.createElement('div');
+                    div.className = 'search-results-item';
+                    const heading = section.querySelector('h1, h2, h3')?.innerText || 'Section';
+                    div.innerHTML = `<strong class="block text-gray-800">${heading}</strong><span class="text-xs text-gray-500">Found match</span>`;
+                    div.onclick = () => {
+                        toggleSearch();
+                        navigateTo(section.id);
+                    };
+                    resultsContainer.appendChild(div);
+                    found = true;
+                }
+            });
+
+            if (!found) {
+                resultsContainer.innerHTML = '<p class="text-center text-gray-400 py-4">No matches found.</p>';
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const modal = document.getElementById('search-modal');
+                if (modal.classList.contains('active')) toggleSearch();
+            }
+        });
+
+        const translations = {
+            en: {
+                "nav-home": "Home", "nav-about": "About", "nav-programs": "Programs", "nav-research": "Research", "nav-news": "News", "nav-involved": "Get Involved", "nav-contact": "Contact", "nav-donate": "Donate",
+                "hero-tag": "UK based organization", "hero-title": "Building Surgical Futures.", "btn-programs": "Explore Our Impact", 
+                "our-commitment-title": "Our Commitment", "our-commitment-p1": "We believe that every community should have the capacity to heal its own people, with the right support, training, and structural investment.", "our-commitment-p2": "Global MedReach stands beside local surgeons as partners, educators, and advocates, helping them build lasting surgical services that continue long after we leave.",
+                "usp-tag": "Unique Selling Point", "usp-title": "Surgery that Stays.", "usp-desc": "Global MedReach is an organization that trains surgeons through a sustainable, productivity-driven model that blends hybrid education, structured evaluation, and targeted visiting missions—creating permanent local capacity instead of temporary relief.",
+                "home-overview-title": "Restoring Health, Rebuilding Capacity", "home-overview-desc": "We are dedicated to fostering sustainable healthcare in conflict zones. By empowering local surgeons through high-quality education, governance, and system strengthening, we ensure that critical care continues long after our teams depart.",
+                "home-prog-subtitle": "Flagship Initiative", "home-prog-title": "Conflict Reconstructive Surgery Program", "btn-learn-more": "Learn More", "home-prog-desc": "Our flagship program partners with local health authorities to offer a multi-year fellowship. We bridge the gap between academic theory and the harsh reality of war surgery.",
+                "prog-status": "Status: Ongoing", "prog-region": "Active in 3 Regions",
+                "home-cta-title": "Join Our Mission", "home-cta-desc": "Whether you are a medical professional, a researcher, or a supporter, your contribution builds a legacy of healing.",
+                
+                "about-tag": "Our Story", 
+                "about-who-title": "Beyond Aid: Building Resilience", 
+                "about-who-desc": "Global MedReach is a pioneering UK based organization dedicated to transforming reconstructive surgical care in regions affected by war, crisis, and limited resources. We exist to Restore hope and Rebuild lives by equipping local surgeons with the skills, structures, and support needed to deliver world-class reconstructive, plastic, burn, and hand surgery. The organization works in close partnership with local health authorities, hospitals, and international experts, with an emphasis on long-term capacity building, safe clinical practice, and integrated medical research.",
+                "about-mission-title": "Our Mission", "about-mission-desc": "To build sustainable, high-quality reconstructive surgery systems in conflict-affected and low-resource regions by supporting local surgeons through structured training and system development, while embedding medical research and documentation within real-world health projects.",
+                "about-vision-title": "Our Vision", "about-vision-desc": "A world where every community, regardless of conflict, poverty, or geography, has skilled reconstructive surgeons, strong surgical systems, and a respected place in the global scientific conversation. A world where individuals can heal fully, rebuild their lives, and reclaim their future.",
+                "about-how-title": "Our Methodology", "about-how-intro": "We move beyond the 'fly-in, fly-out' model to create lasting change.",
+                "how-title-1": "Sustainable Partnership", "how-prin-1": "Multi-year commitments.", 
+                "how-title-2": "Embedded Training", "how-prin-2": "Teaching within daily workflows.", 
+                "how-title-3": "System Integration", "how-prin-3": "Aligning with national health goals.", 
+                "how-title-4": "Evidence Generation", "how-prin-4": "Data-driven policy advocacy.",
+
+                "diff-tag": "Unique Value", "diff-title": "What Makes Us Different", 
+                "diff-intro": "Unlike traditional humanitarian missions focused on short-term surgical volume, Global MedReach builds systems, not dependency. We are the only organization committed to a sustainable, long-term training model that grows local expertise and strengthens whole surgical ecosystems.",
+                "diff-item-1": "A hybrid reconstructive surgery diploma combining online teaching, hands-on simulation, and structured mentoring.", 
+                "diff-item-2": "Competency-based evaluations to ensure measurable, real surgical growth.", 
+                "diff-item-3": "Regular visiting faculty missions that target specific topics and local learning gaps.", 
+                "diff-item-4": "Collaborations with hospitals and local health authorities to develop stable pathways.",
+                "diff-item-5": "A strong research and scientific empowerment platform to support local publication.",
+
+                "leader-title": "Our Leadership", "leader-desc": "Led by a Board of Trustees comprising senior surgeons, global health experts, and humanitarian leaders.",
+                "leader-1-name": "Ahmed Mokhallalati", "leader-1-role": "Director and Founder", "leader-1-desc": "Plastic and Reconstructive surgery consultant- UK. Former head of Plastic Surgery department- Al Shifa Medical complex- Gaza.",
+                "leader-2-name": "Dr. Loai Al Qano", "leader-2-role": "Research lead", "leader-2-desc": "Emergency physician in Al Shifa medical complex. Extensive experience in research and emergency care in Gaza war.",
+                "leader-3-name": "Mr. Belal Al Jeddy", "leader-3-role": "Project manager- Gaza",
+
+                "prog-tag": "Core Expertise", "work-header": "Core Areas of Work", "work-desc": "We operate through three interconnected pillars designed to create resilient surgical ecosystems.",
+                "work-1-title": "Capacity Building and Clinical Training", "work-1-desc": "Global MedReach designs and implements structured training programs for local surgeons, with a focus on reconstructive and burn surgery in complex clinical environments. Training activities include supervised surgical practice, case-based learning, mentoring, and competency documentation.", 
+                "work-1-pt1": "Competency-Based Curricula", "work-1-pt2": "Peer-to-Peer Mentorship",
+                "work-2-title": "Surgical Service and System Strengthening", "work-2-desc": "Through its projects, Global MedReach supports health institutions in improving reconstructive surgery services by contributing to clinical pathways, multidisciplinary collaboration, governance frameworks, and safe workflow systems.", 
+                "work-2-pt1": "Trauma Registries", "work-2-pt2": "Clinical Governance",
+                "work-3-title": "Medical Research and Scientific Contribution", "work-3-desc": "Medical research is a core priority. Research activities are integrated within ongoing projects and focus on clinical documentation, data generation, and ethical knowledge sharing.",
+                
+                "proj-header": "Active Projects", "proj-sub": "Real-time initiatives delivering measurable impact.", "btn-partner": "Partner With Us", "proj-obj-label": "Objectives", "proj-partners-label": "Partners:",
+                "cap-build-tag": "Capacity Building", "sys-str-tag": "System Strengthening",
+                "proj-1-name": "Conflict Reconstructive Surgery Capacity Building Program", "proj-1-duration": "Multi-Year", 
+                "proj-1-obj": "This program is the organization’s first flagship initiative and is implemented in partnership with local health authorities. The program focuses on progressive training of local surgeons, supervised management of complex reconstructive and burn cases, strengthening clinical governance, and embedding documentation and research within daily clinical practice. Implementation follows a phased, multi-year approach aligned with local health system capacity and conditions.",
+                "proj-2-name": "National Trauma Registry Initiative", "proj-2-duration": "18 Months", "proj-2-obj": "To implement a digital data system for tracking trauma cases across major hospitals. This project aims to improve resource allocation, clinical governance, and inform national health policies based on real-world data.",
+                
+                "res-tag": "Scientific Contribution", "research-title": "Medical Research and Scientific Contribution", "research-strategic": "Our medical research framework is systematically integrated into all operational workflows. It operates on core mechanisms of rigorous clinical documentation, real-time data generation, and ethical dissemination of medical knowledge to establish sustainable evidence-based practices.",
+                "res-int-title": "Integration Within Projects", "res-int-desc": "We don't just treat; we document. Every surgical mission includes a built-in research component to analyze injury patterns, treatment efficacy, and long-term patient outcomes, directly informing future clinical guidelines.", 
+                "res-eth-title": "Ethical Principles & Collaboration", "res-eth-desc": "We prioritize equitable partnerships. Local surgeons are principal investigators and lead authors on all publications. We adhere to strict ethical standards to ensure dignity and consent in all data usage.",
+                "res-impact-title": "Our Scientific Impact", 
+                "res-impact-1-title": "Evidence-Based Protocols", "res-impact-1-desc": "Developing context-specific guidelines for blast injury reconstruction.",
+                "res-impact-2-title": "Global Advocacy", "res-impact-2-desc": "Publishing in top-tier journals to highlight health needs in underrepresented regions.",
+                "res-collab": "Partner in Research",
+                
+                "part-tag": "Our Network", "part-title": "Partners & Collaborations", "part-desc": "We work within formal frameworks to ensure sustainable impact and institutional alignment.", 
+                "part-inst": "Institutional Partners", "partner-1": "Royal College of Surgeons", "partner-2": "Local Health Authorities", "partner-3": "Global Health NGOs", "partner-4": "Academic Institutions",
+                "part-frame-title": "Partnerships", "part-frame-desc": "Global MedReach works in collaboration with local health authorities, public hospitals, and international medical professionals. Partnerships are formalized through project agreements and memoranda of understanding and are based on shared objectives and institutional alignment.", "formal-agree": "Formal Agreements",
+                "mou-title": "Memoranda of Understanding (MoU)", "mou-desc": "Strategic alignment with local health authorities.",
+                "proj-agree-title": "Project Agreements", "proj-agree-desc": "Time-bound operational contracts for deliverables.",
+
+                "news-tag": "Impact in Action", "news-title": "Latest From The Field",
+                "news-type-milestone": "Training", "news-1-title": "Support of Plastic Surgery Training & Governance", "news-1-desc": "Empowering local healthcare systems in Gaza through structured training programs and robust clinical governance in plastic surgery.",
+                "read-story": "Read Full Story",
+                "news-type-announcement": "Research", "news-2-title": "Research Collaboration with Duke University", "news-2-desc": "Partnering with researchers at Duke University to advance evidence-based surgical care and build sustainable academic capacity.",
+                "news-type-research": "Partnership", "news-3-title": "Partnership with EXTRACCT", "news-3-desc": "Joining the Explosive Weapons Trauma Care Collective (EXTRACCT) to strengthen coordination between humanitarian mine action and health sectors to reduce preventable death and disability among civilian victims.",
+                "download-pdf": "Download PDF",
+
+                "gi-tag": "Join Our Network", "gi-title": "Get Involved", "gi-desc": "Whether you are a surgeon, researcher, or advocate, your skills can help build a resilient healthcare future. Choose your path below.", 
+                "gi-med-title": "Medical Volunteers", "gi-med-desc": "We need experienced Reconstructive Surgeons, Anesthetists, and OR Nurses for short-term training missions and long-term mentorship.", 
+                "gi-res-title": "Research Collaboration", "gi-res-desc": "Partner with us on data analysis, manuscript writing, and ethical review boards to amplify local scientific voices.", 
+                "gi-exp-title": "Expert Engagement", "gi-exp-desc": "Senior faculty needed for curriculum development, virtual lectures, and evaluating surgical competencies.",
+                "gi-form-title": "Application Portal", "gi-form-desc": "Please complete the expression of interest form. Our team reviews applications on a rolling basis.",
+                "gi-role-label": "Area of Interest", "form-name": "Full Name", "form-email": "Professional Email", "gi-msg-label": "Brief Professional Bio", "gi-submit": "Submit Application",
+                "ph-name": "e.g. John Doe", "ph-email": "name@example.com", "ph-msg": "How can we help you?", "gi-msg-ph": "Experience...", "search-placeholder": "Search...", "search-start": "Start typing to search...",
+
+                "donate-tag": "Save Lives Now", "donate-title": "Transform Lives Through Surgery", "donate-why": "In conflict zones, a lack of surgical care is a death sentence. Your support trains the hands that heal, equipping local surgeons with the skills to save lives today and build a safer tomorrow.",
+                "donate-alloc-title": "Your Investment", "alloc-1": "Program Delivery & Training", "alloc-1-desc": "Direct costs: equipment, trainers, fellowships.", "alloc-2": "Research & Data", "alloc-2-desc": "Generating life-saving evidence.", "alloc-3": "Operations", "alloc-3-desc": "Keeping the lights on.",
+                "donate-projects-title": "Fund a Solution", "don-proj-1": "Sponsor a Surgeon", "don-proj-1-desc": "Full 6-month advanced training fellowship.", "don-proj-2": "Equip a Lab", "don-proj-2-desc": "High-fidelity simulators for safe practice.", "don-proj-3": "Research Fund", "don-proj-3-desc": "Supporting critical data collection and open-access publishing.",
+                "don-proj-1-price": "$2,000 / Month", "don-proj-2-price": "$20,000", "don-proj-3-price": "$500 / Researcher",
+                "donate-methods-title": "Make Your Donation", "method-bank": "Bank Transfer", "method-online": "Online Payment",
+
+                "contact-channel": "Official Channels", "contact-title": "Contact Us", "contact-subtitle": "For official partnerships, media inquiries, or general questions, please reach out through our verified channels.", "contact-email-label": "Official Email", "contact-hq-label": "Headquarters", "contact-hq-text": "United Kingdom (Reg: 16570790)", 
+                "contact-form-title": "General Inquiry", "form-cat-label": "Subject", "form-msg": "Message", "form-submit": "Send Message",
+                
+                "comp-title": "Complaints & Inquiries", "comp-confidential": "This page provides a formal and confidential channel for submitting complaints, raising concerns, or making general inquiries related to the organization’s work or conduct. It includes a clear explanation of purpose, a secure submission form, and a commitment to review and respond in a timely and appropriate manner.", "comp-desc": "Please provide details of your concern. We aim to acknowledge receipt within 48 hours.", "comp-submit": "Submit Complaint", "form-name-opt": "Name (Optional)", "form-email-contact": "Email (For Follow-up)", "comp-desc-label": "Details",
+
+                "gov-title": "Transparency & Governance", "gov-desc": "Global MedReach is committed to responsible fundraising and transparent project implementation.", "gov-prin-title": "Governance Principles", "gov-prin-1": "Independent Board of Trustees.", "gov-prin-2": "Strict conflict of interest policies.", "gov-prin-3": "Regular third-party financial audits.", "gov-acc-title": "Accountability Commitments", "gov-acc-desc": "Funds raised are directed toward program delivery, training and supervision activities, coordination, monitoring, and documentation. Financial and program reporting are developed in line with donor and project requirements.", "gov-pub-title": "Public Policies", "pol-safe": "Safeguarding", "pol-bribe": "Anti-Bribery",
+
+                "footer-about": "UK based organization dedicated to medical education and surgical capacity building in conflict zones.", "footer-links": "Organization", "footer-policies": "Governance", "footer-support": "Action", "footer-complaint": "However", "rights": "All rights reserved.", "reg-no": "Reg No: 16570790 (United Kingdom)",
+                "privacy": "Privacy Policy", "terms": "Terms of Service",
+
+                "read-more-arrow": "Read More",
+                "back-programs": "Back to Programs",
+                "prog-detail-title": "Conflict Reconstructive Surgery Capacity Building Program",
+                "prog-detail-overview-title": "Overview and Mission",
+                "prog-detail-overview-text": "Launched by Global MedReach, this strategic initiative addresses the critical gaps in the Gaza Strip’s healthcare system, particularly within the field of Plastic and Reconstructive Surgery. The program aims to strengthen local surgical services through a structured, supervised, and sustainable framework that enhances clinical competence and improves the quality of care for patients with war-related injuries, complex wounds, and burns.",
+                "prog-detail-struct-title": "Program Structure",
+                "prog-detail-struct-intro": "The program is implemented over a 36-month period across three interlinked phases:",
+                "prog-detail-phase-1": "Phase I: Capacity Building and Service Stabilization.",
+                "prog-detail-phase-2": "Phase II: Advanced Practice and Service Development.",
+                "prog-detail-phase-3": "Phase III: Consolidation and Future Pathway Readiness. ",
+                "prog-detail-method-title": "Our Methodology",
+                "prog-detail-method-text": "We prioritize practical skill development through a hybrid training model. This includes supervised clinical practice in local health facilities, longitudinal mentorship, and structured online educational seminars led by international experts. By embedding training within the local health system, we ensure long-term sustainability and foster institutional resilience.",
+
+                "link-frontline": "Residency Support",
+                "proj-3-tag": "Medical Support",
+                "proj-3-duration": "Ongoing",
+                "proj-3-name": "Medical Residency Support & Specialist Capacity Building",
+                "proj-3-desc": "Global MedReach (GMR) established this vital framework to stabilize Gaza’s specialized medical workforce during a period of unprecedented strain. The program focuses on the retention and professional empowerment of 112 Medical Board Residents across essential specialties.",
+                
+                "frontline-title": "Medical Residency Support & Specialist Capacity Building",
+                "frontline-overview-title": "Overview and Mission",
+                "frontline-overview-text": "Global MedReach (GMR) established this vital framework to stabilize Gaza’s specialized medical workforce during a period of unprecedented strain. The program focuses on the retention and professional empowerment of 112 Medical Board Residents across essential specialties, including General Surgery, Anesthesia, ICU, and Emergency Medicine. By providing critical support, the project prevents \"brain drain\" and ensures that major medical complexes—Al-Shifa, Al-Aqsa, and Nasser—remain operational.",
+                "frontline-method-title": "Our Methodology",
+                "frontline-method-text": "The initiative operates under a Blended Training framework, integrating frontline clinical service with remote mentorship and academic oversight from international GMR faculty. In strategic partnership with the Palestinian Medical Council and local health authorities, we ensure that all clinical work is formally accredited toward Board certification, allowing young specialists to progress professionally despite the ongoing crisis.",
+                "frontline-impact-title": "Impact and Objectives",
+                "frontline-impact-1": "Workforce Stabilization: Providing fixed monthly stipends to 112 residents to ensure they remain at their clinical posts.",
+                "frontline-impact-2": "Direct Patient Care: Facilitating an estimated 40,000 patient consultations and 4,000 specialized clinical procedures during the initial six-month phase.",
+                "frontline-impact-3": "Long-term Resilience: Protecting the next generation of Palestinian specialists from professional stagnation, securing the future of the healthcare system.",
+
+                "home-news-tag": "Stay Informed",
+                "home-news-title": "Latest Updates",
+                "home-news-view-all": "View All News"
+            },
+            ar: {
+                "nav-home": "الرئيسية", "nav-about": "من نحن", "nav-programs": "المشاريع", "nav-research": "الأبحاث", "nav-news": "الأخبار", "nav-involved": "شارك معنا", "nav-contact": "تواصل", "nav-donate": "تبرع",
+                "hero-tag": "مؤسسة مقرها المملكة المتحدة", "hero-title": "نبني مستقبل الجراحة.", "btn-programs": "استكشف تأثيرنا", 
+                "our-commitment-title": "التزامنا", "our-commitment-p1": "نؤمن بأن كل مجتمع يجب أن يمتلك القدرة على علاج أبنائه، متى ما توفر الدعم المناسب والتدريب والاستثمار الهيكلي.", "our-commitment-p2": "تقف جلوبال ميد ريتش جنباً إلى جنب مع الجراحين المحليين كشركاء، ومُعلمين، وداعمين، لمساعدتهم في بناء خدمات جراحية تدوم طويلاً حتى بعد مغادرتنا.",
+                "usp-tag": "ما يميزنا", "usp-title": "جراحةٌ تَبقى وتدوم.", "usp-desc": "جلوبال ميد ريتش هي منظمة تعمل على تدريب الجراحين من خلال نموذج مستدام يركز على الإنتاجية، يمزج بين التعليم الهجين، والتقييم المنهجي، والبعثات الزائرة الموجهة - مما يخلق قدرات محلية دائمة بدلاً من مجرد إغاثة مؤقتة.",
+                "home-overview-title": "استعادة الصحة.. وبناء القدرات", "home-overview-desc": "نكرس جهودنا لترسيخ رعاية صحية مستدامة في مناطق النزاع. من خلال تمكين الجراحين المحليين عبر تعليم نوعي، وحوكمة رشيدة، وتعزيز للأنظمة، نضمن استمرار الرعاية الحرجة لسنوات طويلة بعد انتهاء مهمة فرقنا.",
+                "home-prog-subtitle": "المبادرة الرائدة", "home-prog-title": "برنامج الجراحة الترميمية للنزاعات", "btn-learn-more": "اقرأ المزيد", "home-prog-desc": "برنامجنا الرائد بالشراكة مع السلطات الصحية المحلية يقدم زمالة متعددة السنوات. نسد الفجوة بين النظرية الأكاديمية وواقع جراحة الحروب.",
+                "prog-status": "الحالة: مستمر", "prog-region": "نشط في 3 مناطق",
+                "home-cta-title": "انضم لمهمتنا", "home-cta-desc": "مساهمتك تبني إرثاً من الشفاء.",
+                
+                "about-tag": "قصتنا", 
+                "about-who-title": "أبعد من مجرد إغاثة: بناء المرونة والصمود", 
+                "about-who-desc": "تُعد جلوبال ميد ريتش مؤسسة رائدة مقرها المملكة المتحدة، تكرس جهودها لإحداث تحول جذري في الجراحة الترميمية داخل المناطق المتضررة من الحروب والأزمات وشح الموارد. وجودنا يهدف إلى استعادة الأمل وإعادة بناء الحياة عبر تزويد الجراحين المحليين بالمهارات والهيكليات والدعم اللازم لتقديم جراحات ترميمية، وتجميلية، وجراحات حروق ويد بمواصفات عالمية. نعمل في شراكة وثيقة مع السلطات الصحية المحلية، والمستشفيات، والخبراء الدوليين، مع التركيز على بناء القدرات على المدى الطويل، والممارسة السريرية الآمنة، والبحث الطبي المدمج.",
+                "about-mission-title": "رسالتنا", "about-mission-desc": "بناء أنظمة جراحة ترميمية مستدامة وعالية الجودة في المناطق المتأثرة بالنزاعات ومحدودة الموارد، من خلال دعم الجراحين المحليين عبر التدريب المنهجي وتطوير الأنظمة، مع دمج البحث الطبي والتوثيق ضمن المشاريع الصحية الواقعية.",
+                "about-vision-title": "رؤيتنا", "about-vision-desc": "عالم يتمتع فيه كل مجتمع، بغض النظر عن النزاعات أو الفقر أو الموقع الجغرافي، بجراحين مهرة في الجراحة الترميمية، وأنظمة جراحية قوية، ومكانة مرموقة في الحوار العلمي العالمي. عالم يمكن للأفراد فيه الشفاء التام، وإعادة بناء حياتهم، واستعادة مستقبلهم.",
+                "about-how-title": "منهجية العمل", "about-how-intro": "نتجاوز نموذج 'الزيارات القصيرة العابرة' لنصنع تغييراً جذرياً ومستداماً.",
+                "how-title-1": "شراكة مستدامة", "how-prin-1": "التزامات متعددة السنوات.", 
+                "how-title-2": "تدريب مدمج", "how-prin-2": "تدريس ضمن العمل اليومي.", 
+                "how-title-3": "تكامل النظام", "how-prin-3": "التوافق مع الأهداف الوطنية.", 
+                "how-title-4": "توليد الأدلة", "how-prin-4": "سياسات مدعومة بالبيانات.",
+
+                "diff-tag": "قيمتنا المضافة", "diff-title": "لماذا نحن مختلفون؟", 
+                "diff-intro": "خلافاً للبعثات الإنسانية التقليدية التي تركز على كم العمليات الجراحية قصير الأمد، فإن جلوبال ميد ريتش تبني أنظمة ولا تخلق اعتمادية. نحن المنظمة الوحيدة الملتزمة بنموذج تدريب مستدام طويل الأمد ينمي الخبرات المحلية ويعزز النظم البيئية الجراحية بالكامل.",
+                "diff-item-1": "دبلوم جراحة ترميمية هجين يجمع بين التعليم عبر الإنترنت والمحاكاة.", 
+                "diff-item-2": "تقييمات قائمة على الكفاءة لضمان نمو حقيقي.", 
+                "diff-item-3": "بعثات زائرة منتظمة تستهدف مواضيع محددة وسد الثغرات المعرفية المحلية.", 
+                "diff-item-4": "تعاون وثيق مع المستشفيات والسلطات الصحية لتطوير مسارات علاجية آمنة.",
+                "diff-item-5": "منصة بحثية رصينة لدعم النشر العلمي المحلي.",
+
+                "leader-title": "قيادتنا", "leader-desc": "يقودنا مجلس أمناء يضم نخبة من كبار الجراحين وخبراء الصحة العالمية، ملتزمون بأعلى المعايير الأخلاقية.",
+                "leader-1-name": "أحمد مخللاتي", "leader-1-role": "المدير والمؤسس", "leader-1-desc": "استشاري جراحة التجميل والترميم - المملكة المتحدة. الرئيس السابق لقسم جراحة التجميل - مجمع الشفاء الطبي - غزة.",
+                "leader-2-name": "د. لؤي القانو", "leader-2-role": "رئيس الأبحاث", "leader-2-desc": "طبيب طوارئ في مجمع الشفاء الطبي. خبرة واسعة في الأبحاث ورعاية الطوارئ خلال حرب غزة.",
+                "leader-3-name": "أ. بلال الجدي", "leader-3-role": "مدير المشروع - غزة",
+
+                "prog-tag": "الخبرة الجوهرية", "work-header": "محاور عملنا الاستراتيجية", "work-desc": "نحن لا نجري العمليات فحسب؛ بل نؤسس النظم البيئية المتكاملة التي تجعل الجراحة ممكنة، آمنة، ومستدامة.",
+                "work-1-title": "بناء القدرات والتدريب السريري", "work-1-desc": "تصمم وتنفذ جلوبال ميد ريتش برامج تدريبية منظمة للجراحين المحليين، مع تركيز خاص على الجراحة الترميمية وجراحة الحروق في البيئات السريرية المعقدة. تتضمن أنشطة التدريب الممارسة الجراحية تحت الإشراف، والتعلم القائم على دراسة الحالات، والإرشاد المهني، واستخدام توثيق الكفاءات لتوجيه المسار المهني.", 
+                "work-1-pt1": "مناهج قائمة على الكفاءة", "work-1-pt2": "إرشاد الأقران",
+                "work-2-title": "تعزيز الخدمات والأنظمة الجراحية", "work-2-desc": "من خلال مشاريعها، تدعم جلوبال ميد ريتش المؤسسات الصحية لتحسين خدمات الجراحة الترميمية، وذلك عبر المساهمة في تطوير المسارات السريرية، وتعزيز التعاون متعدد التخصصات، ووضع أطر الحوكمة، وتأسيس أنظمة عمل آمنة وفعالة.", 
+                "work-2-pt1": "سجلات الإصابات", "work-2-pt2": "الحوكمة السريرية",
+                "work-3-title": "البحث الطبي والمساهمة العلمية", "work-3-desc": "البحث الطبي أولوية جوهرية لدى جلوبال ميد ريتش. يتم دمج الأنشطة البحثية ضمن المشاريع الجارية مع التركيز على التوثيق السريري، وتوليد البيانات، ومشاركة المعرفة الأخلاقية. تدعم المنظمة الأطباء في تطوير مهارات البحث الأساسية وتشجع المساهمة المسؤولة في الأدبيات الطبية، لا سيما من البيئات الممثلة تمثيلاً ناقصاً والمتأثرة بالنزاعات.", 
+                "work-3-pt1": "التأليف المحلي", "work-3-pt2": "المناصرة القائمة على الأدلة",
+                
+                "proj-header": "المشاريع القائمة", "proj-sub": "مبادرات فعالة ومستمرة تحقق تأثيراً ملموساً على أرض الواقع.", "btn-partner": "كن شريكاً معنا", "proj-obj-label": "الأهداف", "proj-partners-label": "الشركاء:",
+                "cap-build-tag": "بناء القدرات", "sys-str-tag": "تعزيز النظام الصحي",
+                "proj-1-name": "برنامج بناء القدرات في الجراحة الترميمية للنزاعات", "proj-1-duration": "متعدد السنوات", 
+                "proj-1-obj": "يُعتبر هذا البرنامج المبادرة الرائدة الأولى للمنظمة، ويتم تنفيذه بشراكة استراتيجية مع السلطات الصحية المحلية. يتمحور البرنامج حول التدريب المنهجي والتصاعدي للجراحين المحليين، والإدارة الخاضعة للإشراف لحالات الترميم والحروق المعقدة، وتعزيز الحوكمة السريرية، وترسيخ ثقافة التوثيق والبحث ضمن الممارسة السريرية اليومية. يتبع التنفيذ نهجاً مرحلياً متعدد السنوات يراعي ويتماشى مع قدرات وظروف النظام الصحي المحلي.",
+                "proj-2-name": "مبادرة السجل الوطني للإصابات", "proj-2-duration": "18 شهراً", "proj-2-obj": "يهدف المشروع إلى تنفيذ نظام رقمي متطور لتتبع حالات الإصابات عبر المستشفيات المركزية. تسعى هذه المبادرة إلى تحسين آليات تخصيص الموارد، وتعزيز الحوكمة السريرية، وتوجيه السياسات الصحية الوطنية بالاعتماد على بيانات دقيقة وواقعية.",
+                
+                "res-tag": "المساهمة العلمية", "research-title": "البحث الطبي والمساهمة العلمية", "research-strategic": "يعمل إطارنا البحثي الطبي كنظام مدمج منهجياً ضمن كافة سير العمل التشغيلي، ويرتكز على آليات التوثيق السريري الدقيق، وتوليد البيانات الحية، والنشر الأخلاقي للمعرفة الطبية لتأسيس ممارسات قائمة على الأدلة والبراهين.",
+                "res-int-title": "التكامل ضمن المشاريع", "res-int-desc": "نحن لا نكتفي بالعلاج؛ بل نوثق. تتضمن كل مهمة جراحية مكوناً بحثياً أساسياً لتحليل أنماط الإصابات، وفعالية العلاج، ونتائج المرضى على المدى الطويل، مما يوجه الدلائل السريرية المستقبلية.", 
+                "res-eth-title": "المبادئ الأخلاقية والتعاون", "res-eth-desc": "نمنح الأولوية للشراكات العادلة والمتكافئة. يتولى الجراحون المحليون أدوار الباحثين الرئيسيين والمؤلفين الرئيسيين في كافة المنشورات. نلتزم بمعايير أخلاقية صارمة لضمان الكرامة والموافقة المستنيرة في جميع استخدامات البيانات.",
+                "res-impact-title": "تأثيرنا العلمي", 
+                "res-impact-1-title": "بروتوكولات قائمة على الأدلة", "res-impact-1-desc": "تطوير إرشادات علاجية متخصصة ومناسبة للسياق لترميم إصابات الانفجارات.",
+                "res-impact-2-title": "المناصرة العالمية", "res-impact-2-desc": "النشر في دوريات علمية مرموقة لتسليط الضوء على الاحتياجات الصحية في المناطق المهمشة.",
+                "res-collab": "كن شريكاً بحثياً",
+                
+                "part-tag": "شبكة علاقاتنا", "part-title": "الشركاء والتعاون", "part-desc": "نعمل ضمن أطر رسمية وهيكلية لضمان استدامة التأثير والتوافق المؤسسي.", 
+                "part-inst": "شركاء مؤسسيون", "partner-1": "الكلية الملكية للجراحين", "partner-2": "السلطات الصحية المحلية", "partner-3": "المنظمات غير الحكومية الصحية العالمية", "partner-4": "المؤسسات الأكاديمية والجامعات",
+                "part-frame-title": "الشراكات", "part-frame-desc": "تعمل جلوبال ميد ريتش بتعاون وثيق مع السلطات الصحية المحلية، والمستشفيات العامة، والخبراء الطبيين الدوليين. يتم تأطير هذه الشراكات رسمياً من خلال اتفاقيات المشاريع ومذكرات التفاهم، استناداً إلى الأهداف المشتركة والرؤية المؤسسية الموحدة.", "formal-agree": "اتفاقيات رسمية",
+                "mou-title": "مذكرات تفاهم (MoU)", "mou-desc": "تنسيق استراتيجي طويل الأمد مع السلطات والهيئات الصحية.",
+                "proj-agree-title": "اتفاقيات مشاريع", "proj-agree-desc": "عقود تشغيلية محددة زمنياً لتسليم مخرجات واضحة.",
+
+                "news-tag": "الأثر الميداني", "news-title": "أحدث الأخبار من الميدان",
+                "news-type-milestone": "تدريب", "news-1-title": "دعم التدريب على الجراحة التجميلية والحوكمة", "news-1-desc": "تمكين أنظمة الرعاية الصحية المحلية في غزة من خلال برامج تدريبية منظمة وحوكمة سريرية قوية في الجراحة التجميلية.",
+                "read-story": "اقرأ القصة الكاملة",
+                "news-type-announcement": "أبحاث", "news-2-title": "تعاون بحثي مع جامعة ديوك", "news-2-desc": "شراكة مع باحثين في جامعة ديوك لتعزيز الرعاية الجراحية القائمة على الأدلة وبناء قدرات أكاديمية مستدامة.",
+                "news-type-research": "شراكة", "news-3-title": "شراكة مع تحالف EXTRACCT", "news-3-desc": "الانضمام إلى التحالف التعاوني لرعاية صدمات الأسلحة المتفجرة (EXTRACCT) لتعزيز التنسيق بين قطاعات مكافحة الألغام والصحة لتقليل الوفيات والإعاقات بين الضحايا المدنيين.",
+                "download-pdf": "تحميل التقرير (PDF)",
+
+                "gi-tag": "انضم إلى شبكتنا", "gi-title": "كن جزءاً من الحل", "gi-desc": "مهاراتك وخبراتك يمكن أن تساهم في بناء مستقبل صحي أكثر مرونة. اختر المسار الذي يناسبك أدناه.", 
+                "gi-med-title": "التطوع الطبي", "gi-med-desc": "نبحث عن جراحين ذوي خبرة في الجراحة الترميمية، وأطباء تخدير، وممرضي عمليات للقيام بمهام تدريبية قصيرة الأمد وتقديم إرشاد طويل الأمد.", 
+                "gi-res-title": "التعاون البحثي", "gi-res-desc": "شاركنا في تحليل البيانات، وكتابة المخطوطات العلمية، ومجالس المراجعة الأخلاقية لتعزيز وإيصال الأصوات العلمية المحلية للعالم.", 
+                "gi-exp-title": "مشاركة الخبراء", "gi-exp-desc": "ندعو أعضاء هيئة التدريس الكبار للمساهمة في تطوير المناهج، وتقديم محاضرات افتراضية، وتقييم الكفاءات الجراحية.",
+                "gi-form-title": "بوابة تقديم الطلبات", "gi-form-desc": "يرجى ملء نموذج إبداء الاهتمام أدناه. يقوم فريقنا بمراجعة الطلبات بشكل دوري.",
+                "gi-role-label": "مجال الاهتمام", "form-name": "الاسم الكامل", "form-email": "البريد الإلكتروني المهني", "gi-msg-label": "نبذة مهنية مختصرة", "gi-submit": "إرسال الطلب",
+                "ph-name": "مثال: د. محمد أحمد", "ph-email": "name@example.com", "ph-msg": "كيف يمكننا مساعدتك أو التعاون معك؟", "gi-msg-ph": "الخبرات والمؤهلات...", "search-placeholder": "بحث...", "search-start": "ابدأ الكتابة للبحث...",
+
+                "donate-tag": "ساهم في إنقاذ الأرواح", "donate-title": "غيّر حياةً.. عبر الجراحة", "donate-why": "في مناطق النزاع، قد يعني نقص الرعاية الجراحية حكماً بالإعدام أو الإعاقة الدائمة. دعمك السخي يدرب الأيادي التي تشفي، ويزود الجراحين المحليين بالمهارات اللازمة لإنقاذ الأرواح اليوم، وبناء غدٍ أكثر أماناً وصحة.",
+                "donate-alloc-title": "أوجه استثمار تبرعك", "alloc-1": "تنفيذ البرامج والتدريب", "alloc-1-desc": "تكاليف مباشرة تشمل: المعدات، المدربين، ومنح الزمالة.", "alloc-2": "الأبحاث والبيانات", "alloc-2-desc": "توليد أدلة وبراهين تساهم في إنقاذ الأرواح.", "alloc-3": "العمليات التشغيلية", "alloc-3-desc": "ضمان استمرارية العمل وكفاءته.",
+                "donate-projects-title": "موّل حلاً مستداماً", "don-proj-1": "اكفل جراحاً متدرباً", "don-proj-1-desc": "تغطية تكاليف زمالة تدريبية متقدمة لمدة 6 أشهر.", "don-proj-2": "تجهيز مختبر محاكاة", "don-proj-2-desc": "توفير أجهزة محاكاة عالية الدقة للتدريب الآمن.", "don-proj-3": "صندوق البحث العلمي", "don-proj-3-desc": "دعم جمع البيانات الحيوية والنشر المفتوح الوصول.",
+                "don-proj-1-price": "$2,000 / شهر", "don-proj-2-price": "$20,000", "don-proj-3-price": "$500 / باحث",
+                "donate-methods-title": "طرق التبرع", "method-bank": "تحويل بنكي", "method-online": "دفع إلكتروني آمن",
+
+                "contact-channel": "قنوات التواصل الرسمية", "contact-title": "تواصل معنا", "contact-subtitle": "للشراكات الرسمية، والاستفسارات الإعلامية، أو الأسئلة العامة، يرجى التواصل عبر قنواتنا المعتمدة.", "contact-email-label": "البريد الإلكتروني الرسمي", "contact-hq-label": "المقر الرئيسي", "contact-hq-text": "المملكة المتحدة (رقم التسجيل: 16570790)", 
+                "contact-form-title": "نموذج استفسار عام", "form-cat-label": "موضوع الرسالة", "form-name": "الاسم الكامل", "form-email": "البريد الإلكتروني المهني", "form-msg": "نص الرسالة", "form-submit": "إرسال الرسالة",
+                
+                "comp-title": "الشكاوى والاستفسارات", "comp-confidential": "توفر هذه الصفحة قناة رسمية وسرية لتقديم الشكاوى، أو الإبلاغ عن مخاوف، أو تقديم استفسارات عامة تتعلق بعمل المنظمة أو سلوك موظفيها. تتضمن الصفحة شرحاً واضحاً للغرض، ونموذج تقديم آمن، والتزاماً صارماً بالمراجعة والرد في الوقت المناسب وبالطريقة الملائمة.", "comp-desc": "يرجى تزويدنا بالتفاصيل.", "comp-submit": "تقديم الشكوى", "form-name-opt": "الاسم (اختياري)", "form-email-contact": "البريد الإلكتروني للمتابعة", "comp-desc-label": "التفاصيل",
+
+                "gov-title": "الشفافية والحوكمة", "gov-desc": "تلتزم جلوبال ميد ريتش بأعلى معايير المسؤولية والنزاهة في جمع التبرعات والشفافية التامة في تنفيذ المشاريع.", "gov-prin-title": "مبادئ الحوكمة", "gov-prin-1": "مجلس أمناء مستقل وفاعل.", "gov-prin-2": "سياسات صارمة لمنع تضارب المصالح.", "gov-prin-3": "تدقيق مالي دوري من قبل طرف ثالث مستقل.", "gov-acc-title": "التزامات المساءلة", "gov-acc-desc": "تُوجَّه التبرعات والأموال المجمعة بشكل مباشر نحو تنفيذ البرامج، وأنشطة التدريب والإشراف، والتنسيق، والرصد، والتوثيق. يتم إعداد التقارير المالية والبرامجية بدقة وشفافية وفقاً لمتطلبات الجهات المانحة ومعايير المشروع.", "gov-pub-title": "السياسات العامة", "pol-safe": "الحماية وصون الكرامة", "pol-bribe": "مكافحة الرشوة والفساد",
+
+                "footer-about": "مؤسسة مقرها المملكة المتحدة تكرس جهودها للتعليم الطبي وبناء القدرات الجراحية في مناطق النزاع.", "footer-links": "المؤسسة", "footer-policies": "الحوكمة والسياسات", "footer-support": "بادر بالعمل", "footer-complaint": "However", "rights": "جميع الحقوق محفوظة.", "reg-no": "رقم التسجيل: 16570790 (المملكة المتحدة)",
+                "privacy": "سياسة الخصوصية", "terms": "شروط الخدمة",
+
+                "read-more-arrow": "اقرأ المزيد",
+                "back-programs": "عودة لقائمة المشاريع",
+                "prog-detail-title": "برنامج بناء القدرات في الجراحة الترميمية للنزاعات",
+                "prog-detail-overview-title": "نظرة عامة والرسالة",
+                "prog-detail-overview-text": "أطلقت جلوبال ميد ريتش هذه المبادرة الاستراتيجية لمعالجة الفجوات الحرجة في نظام الرعاية الصحية في قطاع غزة، لا سيما في مجال الجراحة التجميلية والترميمية. يهدف البرنامج بشكل أساسي إلى تعزيز الخدمات الجراحية المحلية من خلال إطار عمل منظم، خاضع للإشراف، ومستدام يعزز الكفاءة السريرية ويرتقي بجودة الرعاية المقدمة للمرضى الذين يعانون من إصابات الحرب، والجروح المعقدة، والحروق.",
+                "prog-detail-struct-title": "هيكل البرنامج",
+                "prog-detail-struct-intro": "يتم تنفيذ البرنامج على مدار 36 شهرًا عبر ثلاث مراحل مترابطة وتصاعدية:",
+                "prog-detail-phase-1": "المرحلة الأولى: بناء القدرات الأساسية واستقرار الخدمات.",
+                "prog-detail-phase-2": "المرحلة الثانية: الممارسة المتقدمة وتطوير الخدمات التخصصية.",
+                "prog-detail-phase-3": "المرحلة الثالثة: التوحيد، الاستدامة، والاستعداد للمسار المستقبلي.",
+                "prog-detail-method-title": "منهجية العمل",
+                "prog-detail-method-text": "نمنح الأولوية القصوى لتطوير المهارات العملية من خلال نموذج تدريب هجين ومتكامل. يشمل ذلك الممارسة السريرية الخاضعة للإشراف المباشر في مرافق الصحة المحلية، والإرشاد والتوجيه الطولي المستمر، والندوات التعليمية المنظمة عبر الإنترنت بقيادة خبراء دوليين. من خلال دمج التدريب في صلب النظام الصحي المحلي، نضمن الاستدامة على المدى الطويل ونعزز المرونة المؤسسية.",
+
+                "link-frontline": "دعم الإقامة الطبية",
+                "proj-3-tag": "الدعم الطبي",
+                "proj-3-duration": "مستمر",
+                "proj-3-name": "دعم الإقامة الطبية وبناء قدرات المتخصصين",
+                "proj-3-desc": "أسست جلوبال ميد ريتش هذا الإطار الحيوي لتحقيق الاستقرار في القوى العاملة الطبية المتخصصة في غزة خلال فترة من الضغط غير المسبوق. يركز البرنامج على الاحتفاظ بـ 112 مقيماً طبياً وتمكينهم مهنياً.",
+                
+                "frontline-title": "دعم الإقامة الطبية وبناء قدرات المتخصصين في الخطوط الأمامية",
+                "frontline-overview-title": "نظرة عامة والرسالة",
+                "frontline-overview-text": "أسست جلوبال ميد ريتش (GMR) هذا الإطار الحيوي بهدف تحقيق الاستقرار في القوى العاملة الطبية المتخصصة في غزة خلال فترة تشهد ضغوطاً غير مسبوقة. يركز البرنامج بشكل استراتيجي على الاحتفاظ بـ 112 طبيب مقيم (بورد) وتمكينهم مهنياً عبر تخصصات حيوية تشمل الجراحة العامة، والتخدير، والعناية المركزة، وطب الطوارئ. من خلال توفير هذا الدعم الحاسم، يعمل المشروع على الحد من ظاهرة 'هجرة العقول' ويضمن استمرارية العمليات في المجمعات الطبية الكبرى والمحورية مثل مجمع الشفاء، ومستشفى شهداء الأقصى، ومجمع ناصر الطبي.",
+                "frontline-method-title": "منهجية العمل",
+                "frontline-method-text": "تعمل المبادرة وفق إطار 'التدريب المدمج'، الذي يجمع بين الخدمة السريرية في الخطوط الأمامية والإرشاد عن بعد والإشراف الأكاديمي من قبل هيئة تدريس جلوبال ميد ريتش الدولية. وعبر شراكة استراتيجية مع المجلس الطبي الفلسطيني والسلطات الصحية المحلية، نضمن اعتماد كافة الأعمال السريرية والتدريبية رسمياً ضمن متطلبات شهادة البورد (الاختصاص)، مما يتيح للأخصائيين الشباب مواصلة تقدمهم المهني والأكاديمي رغم الظروف والأزمات الراهنة.",
+                "frontline-impact-title": "التأثير والأهداف المرجوة",
+                "frontline-impact-1": "استقرار القوى العاملة: تأمين رواتب شهرية ثابتة لـ 112 طبيب مقيم لضمان بقائهم في مواقعهم السريرية الحيوية.",
+                "frontline-impact-2": "رعاية مباشرة للمرضى: تسهيل تقديم ما يقدر بـ 40,000 استشارة طبية و 4,000 إجراء سريري وجراحي متخصص خلال المرحلة الأولية الممتدة لستة أشهر.",
+                "frontline-impact-3": "المرونة والاستدامة طويلة الأمد: حماية الجيل القادم من المتخصصين الفلسطينيين من خطر الركود المهني، وتأمين مستقبل وكفاءة نظام الرعاية الصحية الوطني.",
+
+                "home-news-tag": "كن في قلب الحدث",
+                "home-news-title": "آخر المستجدات والإعلانات",
+                "home-news-view-all": "عرض كافة الأخبار"
+            }
+        };
+
+        let currentLang = 'en';
+        function toggleLanguage() { currentLang = currentLang === 'en' ? 'ar' : 'en'; applyLanguage(); }
+        function applyLanguage() {
+            const data = translations[currentLang] || translations['en']; 
+            if (!data) return;
+
+            const isAr = currentLang === 'ar';
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => { 
+                const key = el.getAttribute('data-i18n'); 
+                if (key && data[key]) { 
+                    el.innerText = data[key]; 
+                } 
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (key && data[key]) el.placeholder = data[key];
+            });
+
+            const btnText = document.getElementById('lang-text'); 
+            const btnTextMobile = document.getElementById('lang-btn-mobile'); 
+            if(btnText) btnText.innerText = isAr ? 'English' : 'العربية';
+            if(btnTextMobile) btnTextMobile.innerText = isAr ? 'English' : 'العربية';
+        }
+
+        function navigateTo(pageId) {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.add('hidden');
+            
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(pageId); 
+            if(target) { 
+                target.classList.add('active'); 
+                window.scrollTo({ top: 0, behavior: 'smooth' }); 
+            }
+            
+            document.querySelectorAll('.nav-link').forEach(l => { 
+                l.classList.remove('active-link'); 
+                if(l.getAttribute('onclick')?.includes(`'${pageId}'`)) l.classList.add('active-link'); 
+            });
+        }
+        
+        let sloganIndex = 0; const sloganEl = document.getElementById('rotate-slogan');
+        setInterval(() => { 
+            if(!sloganEl) return; 
+            sloganEl.style.opacity = '0'; 
+            setTimeout(() => { 
+                const slogans = currentLang === 'en' ? ["Restoring Hope. Rebuilding Lives.", "Building Surgical Futures."] : ["نعيد الأمل.. ونبني الحياة.", "نبني مستقبل الجراحة."]; 
+                sloganIndex = (sloganIndex + 1) % slogans.length; 
+                sloganEl.innerText = slogans[sloganIndex]; 
+                sloganEl.style.opacity = '1'; 
+            }, 500); 
+        }, 4000);
+        
+        function toggleMobileMenu() { 
+            const menu = document.getElementById('mobile-menu');
+            if(menu) menu.classList.toggle('hidden'); 
+        }
+        
+        function sendEmail(type, form) {
+            const target = "info@globalmedreach.org";
+            const subject = form.querySelector('select')?.value || type;
+            const body = form.querySelector('textarea')?.value || '';
+            window.location.href = `mailto:${target}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+        
+        window.onload = () => { applyLanguage(); navigateTo('home'); };
+    </script>
+</body>
+</html>
